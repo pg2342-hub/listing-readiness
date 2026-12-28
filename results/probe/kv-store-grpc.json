@@ -1,0 +1,28 @@
+{
+  "category": "software-engineering",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/kv-store-grpc:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": " PASSES ====================================\n_________________________ test_grpc_tools_installation _________________________\n----------------------------- Captured stdout call -----------------------------\n\u2713 grpcio successfully imported\n_________________________ test_grpc_protocol_handshake _________________________\n----------------------------- Captured stdout call -----------------------------\n\u2713 gRPC protocol handshake successful\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_proto_file_creation\nPASSED ../tests/test_outputs.py::test_grpc_tools_installation\nPASSED ../tests/test_outputs.py::test_protobuf_generation\nPASSED ../tests/test_outputs.py::test_server_file_creation\nPASSED ../tests/test_outputs.py::test_real_grpc_server_running\nPASSED ../tests/test_outputs.py::test_grpc_protocol_handshake\nPASSED ../tests/test_outputs.py::test_grpc_server_functionality\n============================== 7 passed in 0.06s ===============================\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 1.0,
+    "seconds": 2.4
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "014_x86_64.whl (323 kB)\nDownloading setuptools-84.2.1-py3-none-any.whl (876 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 876.3/876.3 kB 235.1 MB/s  0:00:00\nInstalling collected packages: setuptools, protobuf, grpcio, grpcio-tools\n\nSuccessfully installed grpcio-1.73.0 grpcio-tools-1.73.0 protobuf-6.33.6 setuptools-84.2.1\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "seconds": 3.0
+  },
+  "task": "kv-store-grpc",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "\"\"\"\n        Test that the gRPC server responds correctly to SetVal and GetVal requests.\n        This verifies the server implements the KVStore service correctly.\n        \"\"\"\n>       import grpc\nE       ModuleNotFoundError: No module named 'grpc'\n\n/tests/test_outputs.py:143: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_proto_file_creation - AssertionError: P...\nFAILED ../tests/test_outputs.py::test_grpc_tools_installation - AssertionErro...\nFAILED ../tests/test_outputs.py::test_protobuf_generation - AssertionError: G...\nFAILED ../tests/test_outputs.py::test_server_file_creation - AssertionError: ...\nFAILED ../tests/test_outputs.py::test_real_grpc_server_running - AssertionErr...\nFAILED ../tests/test_outputs.py::test_grpc_protocol_handshake - ModuleNotFoun...\nFAILED ../tests/test_outputs.py::test_grpc_server_functionality - ModuleNotFo...\n============================== 7 failed in 0.04s ===============================\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 0.0,
+    "seconds": 3.1
+  }
+}

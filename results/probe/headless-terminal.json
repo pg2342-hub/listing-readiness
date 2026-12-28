@@ -1,0 +1,28 @@
+{
+  "category": "software-engineering",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/headless-terminal:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": "llib3-2.8.1\n============================= test session starts ==============================\nplatform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 7 items\n\n../tests/test_outputs.py .......                                         [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_import\nPASSED ../tests/test_outputs.py::test_send_non_interactive_command\nPASSED ../tests/test_outputs.py::test_send_interactive_command\nPASSED ../tests/test_outputs.py::test_cancel_command\nPASSED ../tests/test_outputs.py::test_startup_files\nPASSED ../tests/test_outputs.py::test_shell_state_persists_between_commands\nPASSED ../tests/test_outputs.py::test_background_commands\n============================== 7 passed in 13.17s ==============================\ndebconf: delaying package configuration, since apt-utils is not installed\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 1.0,
+    "seconds": 20.0
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "",
+    "seconds": 0.1
+  },
+  "task": "headless-terminal",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "rld!' > /server/index.html\", check=True, shell=True)\n    \n>       from headless_terminal import HeadlessTerminal\nE       ModuleNotFoundError: No module named 'headless_terminal'\n\n/tests/test_outputs.py:120: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_import - ModuleNotFoundError: No module...\nFAILED ../tests/test_outputs.py::test_send_non_interactive_command - ModuleNo...\nFAILED ../tests/test_outputs.py::test_send_interactive_command - ModuleNotFou...\nFAILED ../tests/test_outputs.py::test_cancel_command - ModuleNotFoundError: N...\nFAILED ../tests/test_outputs.py::test_startup_files - ModuleNotFoundError: No...\nFAILED ../tests/test_outputs.py::test_shell_state_persists_between_commands\nFAILED ../tests/test_outputs.py::test_background_commands - ModuleNotFoundErr...\n============================== 7 failed in 0.12s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 0.0,
+    "seconds": 7.0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "category": "data-processing",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/financial-document-processor:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": ".local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 7 items\n\n../tests/test_outputs.py .......                                         [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_directories_created\nPASSED ../tests/test_outputs.py::test_invoices_moved_correctly\nPASSED ../tests/test_outputs.py::test_other_documents_moved_correctly\nPASSED ../tests/test_outputs.py::test_summary_csv_exists\nPASSED ../tests/test_outputs.py::test_summary_csv_structure\nPASSED ../tests/test_outputs.py::test_summary_csv_content\nPASSED ../tests/test_outputs.py::test_original_documents_dir_empty\n============================== 7 passed in 1.19s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nWARN: The following commands are shadowed by other commands in your PATH: uv uvx\nDownloading numpy (15.0MiB)\nDownloading pygments (1.2MiB)\n Downloading pygments\n Downloading numpy\nInstalled 11 packages in 70ms\n",
+    "reward": 1.0,
+    "seconds": 6.1
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "pg...\nProcessing dx0AWchV01ZJ.pdf...\nProcessing GFAlpKoFg81H.pdf...\nProcessing UsN9tVTKskms.pdf...\nProcessing KrJiw0OZx7jf.jpg...\nProcessing wIQEB5nR79b2.pdf...\nProcessing w0i40MJP2Dzm.jpg...\nProcessing 6NVuAIhTV4KB.jpg...\nProcessing QOoA_j33PD_E.jpg...\nProcessed 17 documents\nFound 10 invoices and 7 other documents\ndebconf: delaying package configuration, since apt-utils is not installed\nDownloading cpython-3.13.7-linux-x86_64-gnu (download) (30.8MiB)\n Downloading cpython-3.13.7-linux-x86_64-gnu (download)\nDownloading numpy (15.9MiB)\nDownloading opencv-python (60.1MiB)\nDownloading pillow (6.3MiB)\nDownloading pymupdf (19.1MiB)\nDownloading pandas (11.5MiB)\n Downloading pillow\n Downloading pymupdf\n Downloading opencv-python\n Downloading numpy\n Downloading pandas\nInstalled 11 packages in 58ms\n",
+    "seconds": 27.1
+  },
+  "task": "financial-document-processor",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "p/documents/lxtL9XrYRsVG.jpg'), PosixPath('/app/documents/vvK89XK847m3.jpg'), PosixPath('/app/documents...ts/JOiylq2_7S18.jpg'), PosixPath('/app/documents/WqWMArQQlSMv.jpg'), PosixPath('/app/documents/dvkRkFVFhHga.pdf'), ...])\n\n/tests/test_outputs.py:224: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_directories_created - AssertionError: /...\nFAILED ../tests/test_outputs.py::test_invoices_moved_correctly - FileNotFound...\nFAILED ../tests/test_outputs.py::test_other_documents_moved_correctly - FileN...\nFAILED ../tests/test_outputs.py::test_summary_csv_exists - AssertionError: /a...\nFAILED ../tests/test_outputs.py::test_summary_csv_structure - FileNotFoundErr...\nFAILED ../tests/test_outputs.py::test_summary_csv_content - FileNotFoundError...\nFAILED ../tests/test_outputs.py::test_original_documents_dir_empty - Assertio...\n============================== 7 failed in 1.42s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nWARN: The following commands are shadowed by other commands in your PATH: uv uvx\nDownloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)\n Downloading cpython-3.13.9-linux-x86_64-gnu (download)\nDownloading numpy (15.0MiB)\nDownloading pygments (1.2MiB)\nDownloading pandas (11.5MiB)\n Downloading pygments\n Downloading numpy\n Downloading pandas\nInstalled 11 packages in 63ms\n",
+    "reward": 0.0,
+    "seconds": 11.8
+  }
+}

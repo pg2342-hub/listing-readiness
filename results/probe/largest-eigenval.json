@@ -1,0 +1,28 @@
+{
+  "category": "mathematics",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/largest-eigenval:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": "e[2]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[3]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[4]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[5]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[6]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[7]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[8]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[9]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[10]\nPASSED ../tests/test_outputs.py::test_speedup[2]\nPASSED ../tests/test_outputs.py::test_speedup[3]\nPASSED ../tests/test_outputs.py::test_speedup[4]\nPASSED ../tests/test_outputs.py::test_speedup[5]\nPASSED ../tests/test_outputs.py::test_speedup[6]\nPASSED ../tests/test_outputs.py::test_speedup[7]\nPASSED ../tests/test_outputs.py::test_speedup[8]\nPASSED ../tests/test_outputs.py::test_speedup[9]\nPASSED ../tests/test_outputs.py::test_speedup[10]\n============================== 27 passed in 0.36s ==============================\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 1.0,
+    "seconds": 2.5
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "l_boost-1.87.0.1-0-cp313-cp313-manylinux_2_28_x86_64.whl (35.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 35.9/35.9 MB 76.8 MB/s  0:00:00\nDownloading cmeel-0.62.0-py3-none-any.whl (20 kB)\nInstalling collected packages: cmeel, cmeel-boost, eigenpy\n\nSuccessfully installed cmeel-0.62.0 cmeel-boost-1.87.0.1 eigenpy-3.10.3\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "seconds": 4.8
+  },
+  "task": "largest-eigenval",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "py::test_dominance_eigenvalue[4]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[5]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[6]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[7]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[8]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[9]\nPASSED ../tests/test_outputs.py::test_dominance_eigenvalue[10]\nPASSED ../tests/test_outputs.py::test_speedup[2]\nPASSED ../tests/test_outputs.py::test_speedup[4]\nPASSED ../tests/test_outputs.py::test_speedup[5]\nPASSED ../tests/test_outputs.py::test_speedup[8]\nPASSED ../tests/test_outputs.py::test_speedup[9]\nPASSED ../tests/test_outputs.py::test_speedup[10]\nFAILED ../tests/test_outputs.py::test_speedup[3] - AssertionError: 0.000028 s...\nFAILED ../tests/test_outputs.py::test_speedup[6] - AssertionError: 0.000037 s...\nFAILED ../tests/test_outputs.py::test_speedup[7] - AssertionError: 0.000039 s...\n========================= 3 failed, 24 passed in 0.40s =========================\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "reward": 0.0,
+    "seconds": 2.7
+  }
+}

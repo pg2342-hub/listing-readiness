@@ -1,0 +1,24 @@
+{
+  "cost_usd": 0.028972,
+  "dropped_unverified": 0,
+  "findings": [
+    {
+      "instruction_says": "Only that the output is valid ICS, the meeting is 1 hour long, and all times are in UTC format; it never says DTEND is required or DURATION is disallowed.",
+      "line_end": 126,
+      "line_start": 126,
+      "requirement": "The meeting VEVENT must give its end time as an explicit DTEND property in UTC; an event using the equally valid DURATION:PT1H form fails.",
+      "severity": "minor",
+      "test_file": "tests/test_outputs.py"
+    },
+    {
+      "instruction_says": "Only that the meeting must include all three attendees by email and be in valid ICS format; nothing about line folding or the email ending the line.",
+      "line_end": 123,
+      "line_start": 121,
+      "requirement": "Each ATTENDEE property must sit on a single unfolded line that ends with the email address, so a line folded at 75 octets as standard ICS allows, or one with anything after the email, fails.",
+      "severity": "minor",
+      "test_file": "tests/test_outputs.py"
+    }
+  ],
+  "model": "claude-opus-5-6",
+  "task": "constraints-scheduling"
+}

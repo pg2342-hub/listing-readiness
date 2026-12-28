@@ -1,0 +1,15 @@
+{
+  "note": "Root causes for grader-probe flags, read from the diagnose workflow logs (runs 52338288348 and 52338284588). Written by hand from those logs.",
+  "tasks": {
+    "build-pmars": {
+      "cause": "The reference solution pins a build-tool package version (dpkg-dev 1.22.21) that the Debian mirror no longer serves; the mirror now offers 1.22.22, so the install step exits with code 100 and nothing gets built.",
+      "fix": "Bake the build tools into the task image, or install from a dated snapshot mirror, so the solution does not depend on what the live mirror carries today.",
+      "kind": "environment_drift"
+    },
+    "build-cython-ext": {
+      "cause": "The verifier runs the library's own test suite, and one upstream test now fails with KeyError 'pos' inside an unpinned graph-layout dependency (planarity) whose newer release changed its output. 10 of 11 checks pass; the failure is not in the work being graded.",
+      "fix": "Pin the dependency version in the image, or drop the upstream test that exercises it, so the grader only measures the agent's build.",
+      "kind": "environment_drift"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 from lr.align import verify_finding, numbered
 from lr.common import cost_usd
 from lr.dupes import tfidf, tokens, pairs
-from lr.report import readiness, difficulty_band, READY, FIX, SEND_BACK
+from lr.report import readiness, difficulty_band, READY, FIX, HUMAN, SEND_BACK
 
 TESTS = {"tests/test_outputs.py": "import os\n\ndef test_file():\n    assert os.path.exists('/app/out.csv')\n    assert open('/app/out.csv').read().count(',') == 3\n"}
 
@@ -60,6 +60,8 @@ def test_readiness_levels():
     assert readiness(probe(False, False), {"findings": [f]}, [])[0] == FIX
     assert readiness(probe(False, False), {"findings": [finding()]}, [])[0] == READY  # minor stays a note
     assert readiness(probe(False, False), None, [{"other": "x", "similarity": 0.5}])[0] == FIX
+    assert readiness(probe(False, False), {"error": "stop_reason=refusal"}, [])[0] == HUMAN
+    assert readiness(probe(False, True), {"error": "x"}, [])[0] == SEND_BACK
 
 
 def test_band():

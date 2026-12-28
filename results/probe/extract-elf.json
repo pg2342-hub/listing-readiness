@@ -1,0 +1,28 @@
+{
+  "category": "file-operations",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/extract-elf:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": "l3t64-gnutls:amd64 (8.5.0-2ubuntu10.18) over (8.5.0-2ubuntu10.6) ...\nSetting up libcurl4t64:amd64 (8.5.0-2ubuntu10.18) ...\nSetting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.18) ...\nSetting up curl (8.5.0-2ubuntu10.18) ...\nProcessing triggers for libc-bin (2.39-0ubuntu8.6) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 2 items\n\n../tests/test_outputs.py ..                                              [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_extract_js_exists\nPASSED ../tests/test_outputs.py::test_output_matches_reference\n============================== 2 passed in 0.30s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)\n Downloading cpython-3.13.9-linux-x86_64-gnu (download)\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 7ms\n",
+    "reward": 1.0,
+    "seconds": 9.3
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "",
+    "seconds": 0.1
+  },
+  "task": "extract-elf",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "   ^\nE         \nE         Error: Cannot find module '/app/extract.js'\nE             at Module._resolveFilename (node:internal/modules/cjs/loader:1134:15)\nE             at Module._load (node:internal/modules/cjs/loader:975:27)\nE             at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\nE             at node:internal/main/run_main_module:28:49 {\nE           code: 'MODULE_NOT_FOUND',\nE           requireStack: []\nE         }\nE         \nE         Node.js v18.19.1\nE         \nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['node', '/app/extract.js', '/app/new.o'], returncode=1, stderr=\"node:internal/modules/cjs/loade... node:internal/main/run_main_module:28:49 {\\n  code: 'MODULE_NOT_FOUND',\\n  requireStack: []\\n}\\n\\nNode.js v18.19.1\\n\").returncode\n\n/tests/test_outputs.py:345: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_extract_js_exists - AssertionError: Fil...\nFAILED ../tests/test_outputs.py::test_output_matches_reference - AssertionErr...\n============================== 2 failed in 0.19s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)\n Downloading cpython-3.13.9-linux-x86_64-gnu (download)\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 7ms\n",
+    "reward": 0.0,
+    "seconds": 7.7
+  }
+}
