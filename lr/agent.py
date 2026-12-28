@@ -38,10 +38,12 @@ def run_episode(task, model: str, max_turns: int, wall_clock: int) -> dict:
                 break
             turns += 1
             try:
-                resp = client.messages.create(
-                    model=model, max_tokens=16000, system=SYSTEM, tools=TOOLS, messages=messages,
+                # Streamed so a long turn (a big file written in one command) is not cut off by a request timeout.
+                with client.messages.stream(
+                    model=model, max_tokens=64000, system=SYSTEM, tools=TOOLS, messages=messages,
                     cache_control={"type": "ephemeral"}, output_config={"effort": "medium"},
-                )
+                ) as stream:
+                    resp = stream.get_final_message()
             except anthropic.APIStatusError as e:
                 ended = f"api_error_{e.status_code}"
                 break

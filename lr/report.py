@@ -70,8 +70,12 @@ def sample_summary(runs: list[dict]) -> dict:
     return dict(per_model)
 
 
-def difficulty_band(task_rewards: dict[str, list]) -> str:
-    """Where a task sits for training: solved every time, never solved, or in between (useful signal)."""
+def difficulty_band(task_rewards: dict[str, list], task_ended: dict[str, list] | None = None) -> str:
+    """Where a task sits for training: solved every time, never solved, in between (useful signal),
+    or declined, when the model refused every episode, which says nothing about difficulty."""
+    ends = [e for es in (task_ended or {}).values() for e in es]
+    if ends and all(e == "stopped_refusal" for e in ends):
+        return "declined"
     flat = [x for rs in task_rewards.values() for x in rs]
     if not flat:
         return "not_sampled"
@@ -100,13 +104,14 @@ def build() -> dict:
                 r["url"] = f"{base}/{name}/{r['test_file']}#L{r['lines'][0]}-L{r['lines'][1]}"
         pr = probes.get(name, {})
         rewards = {m: s["tasks"][name]["rewards"] for m, s in sample.items() if name in s["tasks"]}
+        ended = {m: s["tasks"][name]["ended"] for m, s in sample.items() if name in s["tasks"]}
         tasks.append({
             "task": name, "category": pr.get("category"), "difficulty": pr.get("difficulty"),
             "status": status, "reasons": reasons, "url": f"{base}/{name}",
             "probe": {k: (pr[k]["reward"] if k in pr else None) for k in ("untouched", "reference")},
             "probe_seconds": round(sum(pr[k]["seconds"] for k in ("untouched", "reference") if k in pr), 1) if pr else None,
             "checked": {"probe": name in probes, "align": name in aligns},
-            "sample": rewards, "band": difficulty_band(rewards),
+            "sample": rewards, "sample_ended": ended, "band": difficulty_band(rewards, ended),
         })
 
     counts = defaultdict(int)

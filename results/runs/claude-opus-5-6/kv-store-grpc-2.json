@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 37.1,
+  "commands": 3,
+  "cost_usd": 0.069295,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "kv-store-grpc",
+  "turns": 4,
+  "usage": {
+    "cache_creation_input_tokens": 2857,
+    "cache_read_input_tokens": 6850,
+    "input_tokens": 10,
+    "output_tokens": 2680
+  },
+  "verifier_seconds": 2.3
+}

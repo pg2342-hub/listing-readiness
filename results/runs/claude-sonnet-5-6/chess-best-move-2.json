@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 93.0,
+  "commands": 14,
+  "cost_usd": 0.115347,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "chess-best-move",
+  "turns": 12,
+  "usage": {
+    "cache_creation_input_tokens": 18951,
+    "cache_read_input_tokens": 97772,
+    "input_tokens": 26,
+    "output_tokens": 5814
+  },
+  "verifier_seconds": 7.1
+}

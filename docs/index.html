@@ -66,6 +66,7 @@
 .runs{display:inline-flex;gap:4px;vertical-align:middle}
 .runs i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
 .runs i.p{background:var(--green);border-color:var(--green)}
+.runs i.r{background:var(--green-wash);border-color:var(--green-wash)}
 .empty{color:var(--ink-2);font-size:14px}
 .signals{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .signals li{margin:0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--rule-soft);padding-top:8px;font-size:14px}
@@ -229,16 +230,17 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
  document.getElementById('buyer').hidden=b.dataset.v!=='buyer';
 }));
 
+const cls=(t,k,i,x)=>x===1?'p':((t.sample_ended||{})[k]||[])[i]==='stopped_refusal'?'r':'';
 const SHORT={"claude-opus-5-6":"Opus","claude-sonnet-5-6":"Sonnet"};
 function runsShort(t){
  const m=Object.entries(t.sample||{});
  if(!m.length)return '<span class="empty">no</span>';
- return m.map(([k,r])=>`<span style="white-space:nowrap">${esc(SHORT[k]||k)} <span class="runs">${r.map(x=>`<i class="${x===1?'p':''}"></i>`).join('')}</span></span>`).join(' ');
+ return m.map(([k,r])=>`<span style="white-space:nowrap">${esc(SHORT[k]||k)} <span class="runs">${r.map((x,i)=>`<i class="${cls(t,k,i,x)}"></i>`).join('')}</span></span>`).join(' ');
 }
 function runsHTML(t){
  const m=Object.entries(t.sample||{});
  if(!m.length)return '<span class="empty">Not in the buyer sample</span>';
- return m.map(([k,r])=>`${esc(MODEL[k]||k)} <span class="runs">${r.map(x=>`<i class="${x===1?'p':''}" title="${x===1?'solved':'not solved'}"></i>`).join('')}</span>`).join('<br>');
+ return m.map(([k,r])=>`${esc(MODEL[k]||k)} <span class="runs">${r.map((x,i)=>`<i class="${cls(t,k,i,x)}" title="${cls(t,k,i,x)==='p'?'solved':cls(t,k,i,x)==='r'?'model declined':'not solved'}"></i>`).join('')}</span>`).join('<br>');
 }
 
 function item(r){
@@ -308,7 +310,7 @@ function replay(){
    btn.disabled=false; replaying=false; return;
   }
   const t=pick[i], r=D.sample[m].tasks[t], ok=r.rewards[0]===1; solved+=ok?1:0; cost+=r.cost_usd/r.rewards.length;
-  term.innerHTML+=`<span class="dim">→</span> ${esc(t.padEnd(26,' '))} ${String(r.turns[0]).padStart(2,' ')} turns  ${ok?'<span class="ok">solved</span>':'<span class="bad">not solved</span>'}  <span class="dim">${esc(r.ended[0].replace(/_/g,' '))}</span>\n`;
+  term.innerHTML+=`<span class="dim">→</span> ${esc(t.padEnd(26,' '))} ${String(r.turns[0]).padStart(2,' ')} turns  ${ok?'<span class="ok">solved</span>':r.ended[0]==='stopped_refusal'?'<span class="bad">declined</span>':'<span class="bad">not solved</span>'}  <span class="dim">${esc(({agent_finished:'agent finished',stopped_refusal:'model declined the task',turn_cap:'hit 30 turns',time_cap:'hit 15 minutes'})[r.ended[0]]||r.ended[0].replace(/_/g,' '))}</span>\n`;
   i++; setTimeout(step, 420);
  };
  setTimeout(step,350);
@@ -344,9 +346,9 @@ fetch('data/listing.json').then(r=>r.json()).then(d=>{
  ].map(([b,l])=>`<li><b>${b}</b><span>${l}</span></li>`).join('');
 
  const sampled=d.tasks.filter(t=>t.band!=='not_sampled');
- const bands=[['sometimes_solved','Sometimes solved'],['never_solved','Never solved'],['always_solved','Always solved']];
+ const bands=[['sometimes_solved','Sometimes solved'],['never_solved','Never solved'],['always_solved','Always solved'],['declined','Model declined']];
  document.getElementById('bands').innerHTML=bands.map(([k,l])=>{const n=sampled.filter(t=>t.band===k).length;return `<div class="band"><span>${l}</span><span class="bar"><i style="width:${sampled.length?100*n/sampled.length:0}%"></i></span><span class="n">${n} of ${sampled.length}</span></div>`}).join('');
- document.getElementById('bandnote').textContent=sampled.length?`Across ${models.map(m=>MODEL[m]||m).join(' and ')}, ${d.sample_config.runs} runs each. Tasks in the middle band carry the most training signal.`:'';
+ document.getElementById('bandnote').textContent=sampled.length?`Across ${models.map(m=>MODEL[m]||m).join(' and ')}, ${d.sample_config.runs} runs each. Tasks in the middle band carry the most training signal. A declined task was refused in every episode, which says nothing about how hard it is.`:'';
  document.getElementById('model').innerHTML=models.map(m=>`<option value="${esc(m)}">${esc(MODEL[m]||m)}</option>`).join('');
  document.getElementById('recnote').textContent=models.length?`Recorded ${d.generated}. Over all ${sampled.length} sampled tasks, `+models.map(m=>`${MODEL[m]||m} solved ${d.sample[m].passed} of ${d.sample[m].episodes} episodes`).join(' and ')+'.':'';
  if(!models.length)document.getElementById('run').disabled=true;

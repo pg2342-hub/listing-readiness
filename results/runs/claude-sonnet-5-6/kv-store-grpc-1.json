@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 27.9,
+  "commands": 4,
+  "cost_usd": 0.029851,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 1.0,
+  "run": 1,
+  "task": "kv-store-grpc",
+  "turns": 5,
+  "usage": {
+    "cache_creation_input_tokens": 3217,
+    "cache_read_input_tokens": 7146,
+    "input_tokens": 12,
+    "output_tokens": 2107
+  },
+  "verifier_seconds": 3.1
+}

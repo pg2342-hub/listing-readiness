@@ -69,6 +69,7 @@ def test_band():
     assert difficulty_band({"m": [1.0, 1.0]}) == "always_solved"
     assert difficulty_band({"m": [0.0, None]}) == "never_solved"
     assert difficulty_band({"m": [1.0, 0.0]}) == "sometimes_solved"
+    assert difficulty_band({"m": [0.0, 0.0]}, {"m": ["stopped_refusal", "stopped_refusal"]}) == "declined"
 
 
 from lr.lint import lint_files
