@@ -23,6 +23,8 @@ Each task gets one status: **ready**, **fix before listing** (a test expects som
 - 20 ready, 7 fix before listing, 1 for a person, 2 sent back.
 - Both send-backs are environment drift, found by the probe and explained with the `diagnose` workflow: one reference solution pins a package version the Debian mirror no longer serves, and one grader runs an upstream test suite that now fails inside an unpinned dependency. The code checks flag both, plus one more task that still passes today.
 - The review found 13 requirements, across 8 tasks, that would fail a reasonable solution; every one is tied to a test file and line.
+- Buyer sample, 112 episodes on 28 tasks: Claude Opus 5.6 and Claude Sonnet 5.6 solved 23 tasks in all four episodes each, including both tasks labeled hard; 3 split, and both models declined 2 security tasks every time. A buyer training models like these would pay mostly for tasks that teach them nothing new.
+- Model spend for everything was about $12 ($0.45 review, $10.26 agent episodes, the rest planted cases and a discarded batch from a bug in the agent loop).
 - Results live in `results/` and the merged report in `docs/data/listing.json`.
 
 ## Checking the checker

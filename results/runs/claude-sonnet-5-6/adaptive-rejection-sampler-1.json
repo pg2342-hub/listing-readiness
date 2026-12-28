@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 320.6,
+  "commands": 7,
+  "cost_usd": 0.375952,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 0.0,
+  "run": 1,
+  "task": "adaptive-rejection-sampler",
+  "turns": 8,
+  "usage": {
+    "cache_creation_input_tokens": 35441,
+    "cache_read_input_tokens": 123234,
+    "input_tokens": 18,
+    "output_tokens": 27499
+  },
+  "verifier_seconds": 9.2
+}
