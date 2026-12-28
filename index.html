@@ -206,7 +206,7 @@ table.t tr:hover td{background:var(--card)}
 
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#tool">The tool</a><a href="#why">Why check before listing</a><a href="#how">How the checks work</a><a href="#found">What the 30 tasks showed</a><a href="#all">Every task</a></nav>
- <div><h3>Data</h3><p>Terminal-Bench 2.0 is public, pinned here to one commit. No task text, test code or agent transcript is copied onto this page; links go to the source. The two root causes were read from the diagnose run logs. Agent runs on this page are recorded and replayed.</p></div>
+ <div><h3>Data</h3><p>Terminal-Bench 2.0 is public, pinned here to one commit. No task files, test code or agent transcripts are copied onto this page. Findings paraphrase what a test expects and link to its line in the source. The two root causes were read from the diagnose run logs. Agent runs on this page are recorded and replayed.</p></div>
  <div><h3>Run it yourself</h3><p>Each check is a GitHub Actions workflow in the repo, with your own Claude key as a secret.</p><pre>gh workflow run grader-probe
 gh workflow run prompt-grader-review
 gh workflow run buyer-sample \

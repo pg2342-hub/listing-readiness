@@ -1,1 +1,9 @@
-window.FINDINGS=[];
+// Plain-language findings for the "What the 30 tasks showed" section. Numbers come from docs/data/listing.json and results/.
+window.FINDINGS = [
+ "<b>10 of 30 tasks had something to fix before listing.</b> Two go back to the vendor, seven need a prompt or test change, and one needs a person.",
+ "<b>Both send-backs come from drift after publishing.</b> The task images are dated October 2025. One reference solution pins a build-tool version that the Debian mirror no longer serves, so it stops at the install step. The other grader runs an upstream test suite that now fails inside an unpinned graph-layout package. The free code check flags both, and one more task that still passes today.",
+ "<b>13 tests in 8 tasks expect something the prompt never says.</b> Examples include a source folder that must sit under a versioned name, a directory that must hold nothing but the one file asked for, and git history that must survive a cleanup the prompt asked for. Every finding is tied to a test line, and none failed the quote check.",
+ "<b>For a buyer, most of the set is too easy for current models.</b> Claude Opus 5.6 and Claude Sonnet 5.6 solved 23 of the 28 sampled tasks in all four episodes, including both tasks the vendor labeled hard. Three tasks split, and both models declined two security tasks every time. A buyer training models like these would pay for a handful of useful tasks, which the vendor's difficulty labels do not show.",
+ "<b>The checker caught 24 of 25 faults planted on purpose.</b> All 10 broken graders and solutions, all 4 reworded resubmissions, all 5 drifting installs, and 5 of 6 deleted requirements. The miss removed a priority rule from a task whose input list still calls its sources primary, secondary and tertiary.",
+ "<b>Model spend for all of it was about $12.</b> The prompt and grader review cost $0.45 for 30 tasks through the Batch API. The 112 agent episodes cost $10.26."
+];
