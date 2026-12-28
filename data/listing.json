@@ -208,6 +208,18 @@
           "kind": "grader_rejects_reference",
           "level": "send_back",
           "text": "The grader fails the task's own reference solution, so correct work can be scored as a failure."
+        },
+        {
+          "kind": "drift_risk",
+          "level": "note",
+          "test_file": "solution/solve.sh",
+          "text": "Installs a local package, which pulls its dependencies at whatever versions are current that day."
+        },
+        {
+          "kind": "drift_risk",
+          "level": "note",
+          "test_file": "tests/test_outputs.py",
+          "text": "The grader downloads code during grading, so the score can change when that code changes."
         }
       ],
       "sample": {},
@@ -259,6 +271,12 @@
           "test_file": "tests/test_outputs.py",
           "text": "The debugger must accept commands piped on stdin and print plain-text stepping output to stdout, with 5-digit addresses followed by instructions, without a terminal; a curses-display build is likely to fail this.",
           "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-pmars/tests/test_outputs.py#L27-L37"
+        },
+        {
+          "kind": "drift_risk",
+          "level": "note",
+          "test_file": "solution/solve.sh",
+          "text": "Pins exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419); the step fails once the mirror moves on."
         }
       ],
       "sample": {},
@@ -455,7 +473,14 @@
         "untouched": 0.0
       },
       "probe_seconds": 17.9,
-      "reasons": [],
+      "reasons": [
+        {
+          "kind": "drift_risk",
+          "level": "note",
+          "test_file": "solution/solve.sh",
+          "text": "Pins exact package versions against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
+        }
+      ],
       "sample": {},
       "status": "ready",
       "task": "financial-document-processor",

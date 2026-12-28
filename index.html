@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing Readiness</title>
+<meta name="description" content="Checks an RL taskset before it is listed and lets a buyer try tasks on their own model first. On 30 public Terminal-Bench 2.0 tasks: 20 ready, 7 to fix, 1 for a person, 2 sent back.">
+<style>
+.head h1{margin:24px 0 12px}
+.head .lead{max-width:50em;margin:0}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.views{margin-top:28px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 24px;align-items:start;margin-top:18px}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:20px 22px}
+.card h2,.card h3,.doc h2,.doc h3{all:unset;display:block}
+.card h2{font:300 22px/1.2 var(--serif)}
+.card .sub{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 16px}
+.counts div{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:10px 12px}
+.counts b{display:block;font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+.counts span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.sq{aspect-ratio:1;border-radius:5px;border:1.5px solid transparent;cursor:pointer;padding:0;transition:transform .2s var(--ease),box-shadow .2s}
+.sq.ready{background:var(--green)}
+.sq.fix_before_listing{background:var(--paper);border-color:var(--ink)}
+.sq.human_review{background:var(--green-wash);border-color:var(--green)}
+.sq.send_back{background:var(--ink)}
+.sq:hover,.sq:focus-visible{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.sq[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .ready{background:var(--green)}.legend .fix_before_listing{border-color:var(--ink)}.legend .human_review{background:var(--green-wash);border-color:var(--green)}.legend .send_back{background:var(--ink)}
+.try{margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+.try h3{font:500 15px/1.3 var(--sans)}
+.try p{margin:4px 0 10px;font-size:13.5px;color:var(--ink-2)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font:400 13.5px/1.2 var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
+.btn.go:hover{background:var(--green-deep)}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.doc{border:1px solid var(--rule);border-radius:16px;background:var(--paper);padding:24px 26px;min-height:100%}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.dhead h2{font:300 26px/1.15 var(--serif);overflow-wrap:anywhere}
+.dhead .meta{margin-top:6px;color:var(--ink-2);font:400 12.5px/1.4 var(--mono)}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border-radius:999px;font:500 12.5px/1 var(--mono);letter-spacing:.05em;white-space:nowrap}
+.badge.ready{background:var(--green-wash);color:var(--green)}
+.badge.fix_before_listing{border:1.5px solid var(--ink);color:var(--ink)}
+.badge.human_review{background:var(--green-wash);color:var(--ink);border:1.5px solid var(--green)}
+.badge.send_back{background:var(--ink);color:var(--paper)}
+.doc h3{font:500 15px/1.3 var(--sans);margin:20px 0 10px}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.items li{margin:0;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5}
+.items li.l-send_back{border-left:4px solid var(--ink)}
+.items li.l-fix_before_listing{border-left:4px solid var(--ink-2)}
+.items li.l-human_review{border-left:4px solid var(--green)}
+.items li.l-note{background:var(--card)}
+.items .k{display:block;font:500 11.5px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-2);margin-bottom:4px;text-transform:uppercase}
+.items .x{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+.items .x b{color:var(--ink)}
+.checks{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:14px}
+.checks dt{color:var(--ink-2)}
+.checks dd{margin:0}
+.runs{display:inline-flex;gap:4px;vertical-align:middle}
+.runs i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+.runs i.p{background:var(--green);border-color:var(--green)}
+.empty{color:var(--ink-2);font-size:14px}
+.signals{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.signals li{margin:0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--rule-soft);padding-top:8px;font-size:14px}
+.signals b{font:300 24px/1 var(--serif);font-variant-numeric:tabular-nums}
+.bands{display:grid;gap:10px;margin-top:6px}
+.band{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:12px;border-radius:6px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.band .n{text-align:right;font:400 13px var(--mono)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.pick label{font-size:14px}
+.pick select{min-height:36px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);font:400 14px var(--sans);padding:0 10px;color:var(--ink)}
+.term{margin-top:12px;border-radius:12px;background:var(--ink);color:var(--paper);font:400 12.5px/1.65 var(--mono);padding:14px 16px;min-height:220px;overflow-x:auto}
+.term .dim{color:rgb(255 255 255/.55)}
+.term .ok{color:#9fd0b4}
+.term .bad{color:#f1d6b8}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+table.t td.n{font:400 13px var(--mono);white-space:nowrap}
+table.t tr{cursor:pointer}
+table.t tr:hover td{background:var(--card)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start;margin-top:12px}
+.side{position:sticky;top:24px;margin-top:56px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.content h2{font:300 30px/1.2 var(--serif);margin:56px 0 14px}
+.point{font-size:17px;max-width:40em}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.step{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:16px 18px}
+.step h3{margin:0 0 6px;font:500 15px/1.3 var(--sans)}
+.step p{margin:0;font-size:14px;color:var(--ink-2)}
+.step .c{font:400 12.5px var(--mono);color:var(--ink-2);margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:1000px){
+ .desk{grid-template-columns:minmax(0,1fr)}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+}
+@media (max-width:640px){
+ .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{gap:4px}
+ .card,.doc{padding:16px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .band{grid-template-columns:7em minmax(0,1fr) 3.2em}
+}
+@media (prefers-reduced-motion:reduce){.sq{transition:none}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Listing Readiness</h1>
+<p class="lead">Checks a reinforcement learning taskset before it goes on sale, tells the vendor exactly what to fix, and lets a buyer try a few tasks on their own model before paying. Loaded with 30 public Terminal-Bench 2.0 tasks, each run for real in its own container.</p>
+</div>
+
+<section class="views" id="tool" aria-label="Listing readiness tool">
+<div class="seg" role="radiogroup" aria-label="Whose view">
+ <button type="button" role="radio" aria-checked="true" data-v="vendor">Vendor: readiness report</button>
+ <button type="button" role="radio" aria-checked="false" data-v="buyer">Buyer: listing and trial</button>
+</div>
+
+<div class="desk" id="vendor">
+ <div class="card">
+  <h2>Submission of 30 tasks</h2>
+  <p class="sub" id="subline">Terminal-Bench 2.0, pinned commit. Select a square to read its report.</p>
+  <div class="counts" id="counts"></div>
+  <div class="grid" id="grid" role="group" aria-label="Every task in the submission"></div>
+  <div class="legend"><span><i class="ready"></i>Ready to list</span><span><i class="fix_before_listing"></i>Fix before listing</span><span><i class="human_review"></i>Person reviews</span><span><i class="send_back"></i>Send back</span></div>
+  <div class="try">
+   <h3>Check your own task folder</h3>
+   <p>The code checks (structure and drift risk) run in your browser. Nothing is uploaded.</p>
+   <div class="btns">
+    <label class="btn go">Choose a task folder<input type="file" id="folder" webkitdirectory multiple></label>
+    <button class="btn" type="button" data-ex="drift">Example: install that drifts</button>
+    <button class="btn" type="button" data-ex="noreward">Example: grader with no reward</button>
+   </div>
+  </div>
+ </div>
+ <article class="doc" id="report" aria-live="polite"><p class="empty">Loading the report.</p></article>
+</div>
+
+<div class="desk" id="buyer" hidden>
+ <div class="card">
+  <h2>Terminal-Bench 2.0 sample</h2>
+  <p class="sub">30 terminal tasks with containers and graders. What a buyer sees before paying.</p>
+  <ul class="signals" id="signals"></ul>
+  <h3 style="font:500 15px/1.3 var(--sans);margin:22px 0 8px">How hard it is for current models</h3>
+  <div class="bands" id="bands"></div>
+  <p class="sub" id="bandnote" style="margin-top:10px"></p>
+ </div>
+ <article class="doc">
+  <div class="dhead"><div><h2>Try 5 tasks on a model</h2><div class="meta">Each episode runs in the task's container and is scored by the task's own grader.</div></div></div>
+  <div class="pick">
+   <label for="model">Model</label>
+   <select id="model"></select>
+   <button class="btn go" type="button" id="run">Run 5 tasks</button>
+  </div>
+  <p class="sub" id="recnote"></p>
+  <div class="term" id="term" aria-live="polite"><span class="dim">Pick a model and press Run 5 tasks.</span></div>
+ </article>
+</div>
+</section>
+
+<div class="layout">
+<div class="content">
+ <section id="why">
+ <h2>Why check before listing</h2>
+ <p class="point">A buyer pays for training signal. A task whose grader passes untouched work, fails its own reference solution, or quietly expects things the prompt never states teaches the wrong lesson, and the buyer usually finds out only after a training run. These checks catch that on the vendor's side, before money changes hands, and turn each problem into a fix the vendor can make.</p>
+ </section>
+
+ <section id="how">
+ <h2>How the checks work</h2>
+ <div class="steps">
+  <div class="step"><h3>1. Code checks</h3><p>Required files, a grader that writes a reward, and steps that install whatever a live package mirror serves that day. Seconds, no containers, no model.</p><div class="c">lr/lint.py, also in the browser</div></div>
+  <div class="step"><h3>2. Grader probe</h3><p>Runs each task's grader twice in a fresh container: on the untouched environment, which must fail, and after the reference solution, which must pass.</p><div class="c">lr/probe.py, no model calls</div></div>
+  <div class="step"><h3>3. Prompt and grader review</h3><p>Claude Opus 5.6 lists requirements the tests enforce that the instruction never states. Code keeps a finding only if its quoted test line really sits at the cited lines.</p><div class="c">lr/align.py, Batch API, $0.45 for 30 tasks</div></div>
+  <div class="step"><h3>4. Buyer sample</h3><p>Claude agents work each task in its container with a bash tool, capped at 30 turns and 15 minutes, twice per model, scored by the vendor's grader.</p><div class="c">lr/agent.py, plus near-duplicates in lr/dupes.py</div></div>
+ </div>
+ </section>
+
+ <section id="found">
+ <h2>What the 30 tasks showed</h2>
+ <div id="findings" class="point"></div>
+ </section>
+
+ <section id="all">
+ <h2>Every task</h2>
+ <div class="scroll"><table class="t" id="table"><thead><tr><th>Task</th><th>Status</th><th>Why</th><th>Sampled</th></tr></thead><tbody></tbody></table></div>
+ </section>
+</div>
+
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#tool">The tool</a><a href="#why">Why check before listing</a><a href="#how">How the checks work</a><a href="#found">What the 30 tasks showed</a><a href="#all">Every task</a></nav>
+ <div><h3>Data</h3><p>Terminal-Bench 2.0 is public, pinned here to one commit. No task text, test code or agent transcript is copied onto this page; links go to the source. The two root causes were read from the diagnose run logs. Agent runs on this page are recorded and replayed.</p></div>
+ <div><h3>Run it yourself</h3><p>Each check is a GitHub Actions workflow in the repo, with your own Claude key as a secret.</p><pre>gh workflow run grader-probe
+gh workflow run prompt-grader-review
+gh workflow run buyer-sample \
+  -f models='["claude-opus-5-6"]'</pre></div>
+ <div><a class="pill" href="https://github.com/pg2342-hub/listing-readiness">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script src="lint.js"></script>
+<script src="findings.js"></script>
+<script>
+const LABEL={ready:"READY",fix_before_listing:"FIX BEFORE LISTING",human_review:"PERSON REVIEWS",send_back:"SEND BACK"};
+const KIND={grader_passes_untouched:"Grader passes untouched work",grader_rejects_reference:"Grader fails the reference solution",unstated_requirement:"Test expects something the prompt never says",near_duplicate:"Near-duplicate",drift_risk:"Drift risk",structure:"Missing piece",review_incomplete:"Review did not complete"};
+const MODEL={"claude-opus-5-6":"Claude Opus 5.6","claude-sonnet-5-6":"Claude Sonnet 5.6"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D,byName={};
+
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ document.getElementById('vendor').hidden=b.dataset.v!=='vendor';
+ document.getElementById('buyer').hidden=b.dataset.v!=='buyer';
+}));
+
+function runsHTML(t){
+ const m=Object.entries(t.sample||{});
+ if(!m.length)return '<span class="empty">Not in the buyer sample</span>';
+ return m.map(([k,r])=>`${esc(MODEL[k]||k)} <span class="runs">${r.map(x=>`<i class="${x===1?'p':''}" title="${x===1?'solved':'not solved'}"></i>`).join('')}</span>`).join('<br>');
+}
+
+function item(r){
+ const lines=r.url?` <a href="${esc(r.url)}">test lines ${r.lines[0]}${r.lines[1]!==r.lines[0]?'-'+r.lines[1]:''}</a>`:(r.test_file?` <span class="n">${esc(r.test_file)}</span>`:'');
+ let x='';
+ if(r.instruction_says)x+=`<span class="x"><b>What the prompt says.</b> ${esc(r.instruction_says)}</span>`;
+ if(r.cause)x+=`<span class="x"><b>Why it fails.</b> ${esc(r.cause)}</span>`;
+ if(r.fix)x+=`<span class="x"><b>Fix.</b> ${esc(r.fix)}</span>`;
+ return `<li class="l-${r.level}"><span class="k">${esc(KIND[r.kind]||r.kind)}</span>${esc(r.text)}${lines}${x}</li>`;
+}
+
+function show(name){
+ const t=byName[name];if(!t)return;
+ document.querySelectorAll('.sq').forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.t===name)));
+ const act=t.reasons.filter(r=>r.level!=='note'), notes=t.reasons.filter(r=>r.level==='note');
+ const pv=v=>v===null||v===undefined?'not run':v===1?'pass':'fail';
+ document.getElementById('report').innerHTML=`
+ <div class="dhead"><div><h2>${esc(t.task)}</h2><div class="meta">${esc(t.category||'')} · ${esc(t.difficulty||'')} · <a href="${esc(t.url)}">source</a></div></div><span class="badge ${t.status}">${LABEL[t.status]}</span></div>
+ <h3>${act.length?'What to fix before listing':'Nothing blocks this listing'}</h3>
+ ${act.length?`<ul class="items">${act.map(item).join('')}</ul>`:'<p class="empty">Every check came back clean. It can be listed as is.</p>'}
+ ${notes.length?`<h3>Notes for the vendor</h3><ul class="items">${notes.map(item).join('')}</ul>`:''}
+ <h3>Checks run</h3>
+ <dl class="checks">
+  <dt>Grader on untouched work</dt><dd>${pv(t.probe.untouched)} ${t.probe.untouched===0?'(as it should)':''}</dd>
+  <dt>Grader after reference solution</dt><dd>${pv(t.probe.reference)} ${t.probe.reference===1?'(as it should)':''}</dd>
+  <dt>Prompt and grader review</dt><dd>${t.reasons.some(r=>r.kind==='review_incomplete')?'did not complete':t.reasons.filter(r=>r.kind==='unstated_requirement').length+' finding(s), each tied to a test line'}</dd>
+  <dt>Near-duplicates</dt><dd>${t.reasons.filter(r=>r.kind==='near_duplicate').map(r=>esc(r.other)).join(', ')||'none'}</dd>
+  <dt>Buyer sample</dt><dd>${runsHTML(t)}</dd>
+ </dl>`;
+}
+
+function showLint(title, findings){
+ document.querySelectorAll('.sq').forEach(s=>s.setAttribute('aria-pressed','false'));
+ const block=findings.filter(f=>f.level==='block'), warn=findings.filter(f=>f.level==='warn');
+ const status=block.length?'fix_before_listing':'ready';
+ const li=f=>`<li class="l-${f.level==='block'?'fix_before_listing':'note'}"><span class="k">${f.level==='block'?'Missing piece':'Drift risk'}</span>${esc(f.text)}${f.file?` <span class="n">${esc(f.file)}</span>`:''}</li>`;
+ document.getElementById('report').innerHTML=`
+ <div class="dhead"><div><h2>${esc(title)}</h2><div class="meta">code checks only, run in your browser</div></div><span class="badge ${status}">${block.length?'FIX BEFORE LISTING':'CODE CHECKS PASS'}</span></div>
+ <h3>${block.length?'What to fix before listing':'Nothing missing'}</h3>
+ ${block.length?`<ul class="items">${block.map(li).join('')}</ul>`:'<p class="empty">All required files are present and the grader writes a reward.</p>'}
+ <h3>Drift risk</h3>
+ ${warn.length?`<ul class="items">${warn.map(li).join('')}</ul>`:'<p class="empty">No step installs from a live mirror at run time.</p>'}
+ <p class="empty" style="margin-top:16px">The grader probe, the prompt and grader review and the buyer sample need the task's container, so they run in GitHub Actions.</p>`;
+}
+
+document.getElementById('folder').addEventListener('change',async e=>{
+ const fs=[...e.target.files]; if(!fs.length)return;
+ const root=fs[0].webkitRelativePath.split('/')[0]; const files={};
+ for(const f of fs){ if(f.size>200000)continue; const rel=f.webkitRelativePath.split('/').slice(1).join('/'); if(/\.(md|toml|sh|py|txt)$|Dockerfile$/.test(rel)) files[rel]=await f.text(); }
+ showLint(root, LR.lintFiles(files));
+});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{
+ const ex=LR.EXAMPLES[b.dataset.ex]; showLint(ex.title, LR.lintFiles(ex.files));
+}));
+
+let replaying=false;
+function replay(){
+ if(replaying)return; replaying=true;
+ const m=document.getElementById('model').value, tasks=Object.keys(D.sample[m].tasks);
+ const pick=tasks.sort(()=>Math.random()-.5).slice(0,5);
+ const term=document.getElementById('term'), btn=document.getElementById('run'); btn.disabled=true;
+ term.innerHTML=`<span class="dim">$ buyer-sample --model ${esc(m)} --tasks ${pick.length} (recorded runs, replayed)</span>\n`;
+ let i=0, solved=0, cost=0;
+ const step=()=>{
+  if(i>=pick.length){
+   term.innerHTML+=`\n<span class="${solved>=3?'ok':'bad'}">${solved} of ${pick.length} solved on the first run</span><span class="dim">, about $${cost.toFixed(2)} in model cost for these episodes.</span>\n<span class="dim">Run it live on your own model with the buyer-sample workflow.</span>`;
+   btn.disabled=false; replaying=false; return;
+  }
+  const t=pick[i], r=D.sample[m].tasks[t], ok=r.rewards[0]===1; solved+=ok?1:0; cost+=r.cost_usd/r.rewards.length;
+  term.innerHTML+=`<span class="dim">→</span> ${esc(t.padEnd(26,' '))} ${String(r.turns[0]).padStart(2,' ')} turns  ${ok?'<span class="ok">solved</span>':'<span class="bad">not solved</span>'}  <span class="dim">${esc(r.ended[0].replace(/_/g,' '))}</span>\n`;
+  i++; setTimeout(step, 420);
+ };
+ setTimeout(step,350);
+}
+document.getElementById('run').addEventListener('click',replay);
+
+fetch('data/listing.json').then(r=>r.json()).then(d=>{
+ D=d; d.tasks.forEach(t=>byName[t.task]=t);
+ const s=d.summary;
+ document.getElementById('subline').textContent=`Terminal-Bench 2.0 at commit ${d.source.sha.slice(0,7)}. Select a square to read its report.`;
+ document.getElementById('counts').innerHTML=[['ready','Ready to list'],['fix_before_listing','Fix before listing'],['human_review','Person reviews'],['send_back','Send back']].map(([k,l])=>`<div><b>${s[k]}</b><span>${l}</span></div>`).join('');
+ const order={send_back:0,human_review:1,fix_before_listing:2,ready:3};
+ const sorted=[...d.tasks].sort((a,b)=>order[a.status]-order[b.status]||a.task.localeCompare(b.task));
+ document.getElementById('grid').innerHTML=sorted.map(t=>`<button type="button" class="sq ${t.status}" data-t="${esc(t.task)}" aria-pressed="false" aria-label="${esc(t.task)}: ${LABEL[t.status].toLowerCase()}" title="${esc(t.task)}"></button>`).join('');
+ document.querySelectorAll('.sq').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ show(byName['build-pmars']?'build-pmars':sorted[0].task);
+
+ document.querySelector('#table tbody').innerHTML=sorted.map(t=>{
+  const act=t.reasons.filter(r=>r.level!=='note');
+  const why=act.length?esc(KIND[act[0].kind]||act[0].kind)+(act.length>1?` and ${act.length-1} more`:''):'<span class="empty">clean</span>';
+  return `<tr data-t="${esc(t.task)}"><td class="n">${esc(t.task)}</td><td><span class="badge ${t.status}">${LABEL[t.status]}</span></td><td>${why}</td><td>${Object.keys(t.sample||{}).length?runsHTML(t):'<span class="empty">no</span>'}</td></tr>`;
+ }).join('');
+ document.querySelectorAll('#table tr[data-t]').forEach(r=>r.addEventListener('click',()=>{show(r.dataset.t);document.getElementById('tool').scrollIntoView({behavior:'smooth'});}));
+
+ const probed=d.tasks.filter(t=>t.checked.probe), refOk=probed.filter(t=>t.probe.reference===1).length, untouchedPass=probed.filter(t=>t.probe.untouched===1).length;
+ const models=Object.keys(d.sample);
+ const ep=models.reduce((a,m)=>a+d.sample[m].episodes,0);
+ document.getElementById('signals').innerHTML=[
+  [`${refOk}/${probed.length}`,'graders confirmed: the reference solution passes'],
+  [`${untouchedPass}`,'graders that pass untouched work'],
+  [`${s.ready+s.fix_before_listing}`,`tasks listable once the vendor fixes ${s.fix_before_listing} prompts`],
+  [`${ep}`,'recorded agent episodes a buyer can inspect before paying'],
+ ].map(([b,l])=>`<li><b>${b}</b><span>${l}</span></li>`).join('');
+
+ const sampled=d.tasks.filter(t=>t.band!=='not_sampled');
+ const bands=[['sometimes_solved','Sometimes solved'],['never_solved','Never solved'],['always_solved','Always solved']];
+ document.getElementById('bands').innerHTML=bands.map(([k,l])=>{const n=sampled.filter(t=>t.band===k).length;return `<div class="band"><span>${l}</span><span class="bar"><i style="width:${sampled.length?100*n/sampled.length:0}%"></i></span><span class="n">${n} of ${sampled.length}</span></div>`}).join('');
+ document.getElementById('bandnote').textContent=sampled.length?`Across ${models.map(m=>MODEL[m]||m).join(' and ')}, ${d.sample_config.runs} runs each. Tasks in the middle band carry the most training signal.`:'';
+ document.getElementById('model').innerHTML=models.map(m=>`<option value="${esc(m)}">${esc(MODEL[m]||m)}</option>`).join('');
+ document.getElementById('recnote').textContent=models.length?`Recorded ${d.generated}. Pass rates over all ${d.sample_config.tasks.length} sampled tasks: `+models.map(m=>`${MODEL[m]||m} ${d.sample[m].passed} of ${d.sample[m].episodes}`).join(', ')+'.':'';
+ if(!models.length)document.getElementById('run').disabled=true;
+
+ const F=window.FINDINGS||[];
+ document.getElementById('findings').innerHTML=F.map(p=>`<p>${p}</p>`).join('');
+});
+</script>
+</body></html>
