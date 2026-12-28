@@ -1,0 +1,67 @@
+# Terminal-Bench 2.0 is public and in the Harbor task format (instruction.md, environment/, tests/, solution/).
+# Pinned so every run reads the same task files.
+source:
+  repo: https://github.com/laude-institute/terminal-bench-2
+  sha: 2fd12b88aafdd04a52c298e3940bcb189f9766d6
+
+# The "vendor submission": 30 tasks checked before listing.
+submission:
+  - adaptive-rejection-sampler
+  - break-filter-js-from-html
+  - build-cython-ext
+  - build-pmars
+  - cancel-async-tasks
+  - chess-best-move
+  - cobol-modernization
+  - constraints-scheduling
+  - db-wal-recovery
+  - extract-elf
+  - financial-document-processor
+  - fix-code-vulnerability
+  - fix-git
+  - gcode-to-text
+  - git-leak-recovery
+  - git-multibranch
+  - headless-terminal
+  - kv-store-grpc
+  - large-scale-text-editing
+  - largest-eigenval
+  - log-summary-date-ranges
+  - multi-source-data-merger
+  - nginx-request-logging
+  - openssl-selfsigned-cert
+  - polyglot-c-py
+  - prove-plus-comm
+  - regex-log
+  - sanitize-git-repo
+  - sqlite-db-truncate
+  - vulnerable-secret
+
+# The buyer's "try a few tasks before you buy" sample: 10 tasks, 2 models, 2 runs each.
+sample:
+  tasks:
+    - fix-git
+    - cobol-modernization
+    - prove-plus-comm
+    - log-summary-date-ranges
+    - regex-log
+    - extract-elf
+    - sqlite-db-truncate
+    - openssl-selfsigned-cert
+    - multi-source-data-merger
+    - cancel-async-tasks
+  models:
+    - claude-opus-5-6
+    - claude-sonnet-5-6
+  runs: 2
+  max_turns: 30
+  wall_clock_sec: 900
+
+# Model that reads instructions against tests for unstated requirements.
+review_model: claude-opus-5-6
+
+# Near-duplicate rule (cosine similarity of instruction TF-IDF), compared across all 89 public tasks:
+# flag at or above same_category when both tasks share a category, or at or above any_category regardless.
+duplicates:
+  same_category: 0.40
+  any_category: 0.60

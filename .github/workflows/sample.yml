@@ -1,0 +1,62 @@
+name: buyer-sample
+# "Try a few tasks before you buy": Claude agents in the real task containers, graded by the task's own verifier.
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "JSON list of tasks (blank = sample list in tasks.yaml)"
+        required: false
+        default: ""
+      models:
+        description: "JSON list of models (blank = models in tasks.yaml)"
+        required: false
+        default: ""
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.t.outputs.tasks }}
+      models: ${{ steps.t.outputs.models }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, yaml
+          s = yaml.safe_load(open('tasks.yaml'))['sample']
+          t = json.loads('''${{ inputs.tasks }}''' or 'null') or s['tasks']
+          m = json.loads('''${{ inputs.models }}''' or 'null') or s['models']
+          print("tasks=" + json.dumps(t)); print("models=" + json.dumps(m))
+          PY
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        task: ${{ fromJSON(needs.plan.outputs.tasks) }}
+        model: ${{ fromJSON(needs.plan.outputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m lr.agent --task ${{ matrix.task }} --model ${{ matrix.model }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ matrix.model }}-${{ matrix.task }}
+          path: results/runs/
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "run-*", path: runs, merge-multiple: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: results-runs, path: runs/ }

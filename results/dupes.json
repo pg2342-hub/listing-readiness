@@ -1,0 +1,39 @@
+{
+  "pairs": [
+    {
+      "a": "polyglot-c-py",
+      "b": "polyglot-rust-c",
+      "same_category": true,
+      "similarity": 0.91
+    },
+    {
+      "a": "dna-assembly",
+      "b": "dna-insert",
+      "same_category": true,
+      "similarity": 0.65
+    },
+    {
+      "a": "feal-differential-cryptanalysis",
+      "b": "feal-linear-cryptanalysis",
+      "same_category": true,
+      "similarity": 0.624
+    },
+    {
+      "a": "mcmc-sampling-stan",
+      "b": "rstan-to-pystan",
+      "same_category": true,
+      "similarity": 0.501
+    },
+    {
+      "a": "break-filter-js-from-html",
+      "b": "filter-js-from-html",
+      "same_category": true,
+      "similarity": 0.431
+    }
+  ],
+  "tasks_compared": 89,
+  "thresholds": {
+    "any_category": 0.6,
+    "same_category": 0.4
+  }
+}

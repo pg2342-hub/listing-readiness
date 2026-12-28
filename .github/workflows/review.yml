@@ -1,0 +1,24 @@
+name: prompt-grader-review
+# One Claude review per task through the Message Batches API; code verifies every quoted finding.
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "Space-separated task names (blank = whole submission)"
+        required: false
+        default: ""
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m lr.align ${{ inputs.tasks }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results-align, path: results/align/ }
