@@ -88,19 +88,11 @@ def request_params(task, model: str) -> dict:
     }
 
 
-def main() -> None:
+def review(tasks: dict, model: str) -> dict[str, dict]:
+    """Send one review per task through the Message Batches API and keep only findings whose quote checks out."""
     import anthropic
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
-
-    ap = argparse.ArgumentParser()
-    ap.add_argument("tasks", nargs="*")
-    args = ap.parse_args()
-    cfg = load_config()
-    ensure_source(cfg)
-    names = args.tasks or cfg["submission"]
-    tasks = {n: load_task(n) for n in names}
-    model = cfg["review_model"]
 
     client = anthropic.Anthropic()
     batch = client.messages.batches.create(requests=[
@@ -111,7 +103,7 @@ def main() -> None:
     while client.messages.batches.retrieve(batch.id).processing_status != "ended":
         time.sleep(30)
 
-    total = 0.0
+    outs = {}
     for res in client.messages.batches.results(batch.id):
         name = res.custom_id
         task = tasks[name]
@@ -122,7 +114,6 @@ def main() -> None:
             msg = res.result.message
             usage = msg.usage.model_dump()
             out["cost_usd"] = round(cost_usd(model, usage) / 2, 6)  # batch price is half
-            total += out["cost_usd"]
             if msg.stop_reason != "end_turn":
                 out["error"] = f"stop_reason={msg.stop_reason}"
             else:
@@ -136,9 +127,22 @@ def main() -> None:
                         dropped += 1
                 out["findings"] = kept
                 out["dropped_unverified"] = dropped
+        outs[name] = out
+    return outs
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("tasks", nargs="*")
+    args = ap.parse_args()
+    cfg = load_config()
+    ensure_source(cfg)
+    names = args.tasks or cfg["submission"]
+    outs = review({n: load_task(n) for n in names}, cfg["review_model"])
+    for name, out in outs.items():
         write_json(RESULTS / "align" / f"{name}.json", out)
         print(name, len(out.get("findings", [])), out.get("error", ""), flush=True)
-    print(f"total ${total:.2f}")
+    print(f"total ${sum(o.get('cost_usd', 0) for o in outs.values()):.2f}")
 
 
 if __name__ == "__main__":

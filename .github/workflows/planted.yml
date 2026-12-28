@@ -1,0 +1,32 @@
+name: planted-faults
+# Acceptance cases for the checker: 25 real tasks with one fault planted in each. Every check must catch its own.
+on:
+  workflow_dispatch:
+jobs:
+  planted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m lr.planted build
+      - run: python -m lr.planted code
+      - run: python -m lr.planted review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python -m lr.planted probe
+      - if: always()
+        run: python -m lr.planted score
+      - if: always()
+        name: Publish results to branch results-planted
+        run: |
+          mkdir -p out && cp -r results/planted results/planted.json out/ 2>/dev/null || true
+          cd out
+          git init -q && git checkout -q -b results-planted
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com add -A
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com commit -qm "Results from run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" results-planted

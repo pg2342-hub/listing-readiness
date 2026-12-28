@@ -13,8 +13,8 @@ from .common import RESULTS, ensure_source, load_config, load_task, write_json
 from .sandbox import Sandbox
 
 
-def probe(name: str) -> dict:
-    task = load_task(name)
+def probe(name: str, root=None) -> dict:
+    task = load_task(name, root)
     out = {"task": name, "image": task.image, "difficulty": task.difficulty, "category": task.category}
 
     with Sandbox(task.image) as box:
