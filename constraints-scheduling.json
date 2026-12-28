@@ -1,0 +1,28 @@
+{
+  "category": "personal-assistant",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/constraints-scheduling:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": "tu0.6) ...\nSetting up libcurl4t64:amd64 (8.5.0-2ubuntu10.18) ...\nSetting up curl (8.5.0-2ubuntu10.18) ...\nProcessing triggers for libc-bin (2.39-0ubuntu8.6) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 3 items\n\n../tests/test_outputs.py ...                                             [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_structure_event_title_attendees_duration_window\nPASSED ../tests/test_outputs.py::test_constraints_conflicts_business_hours\nPASSED ../tests/test_outputs.py::test_earliest_tiebreakers_and_carol_buffer\n============================== 3 passed in 0.35s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)\n Downloading cpython-3.13.9-linux-x86_64-gnu (download)\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 10ms\n",
+    "reward": 1.0,
+    "seconds": 9.8
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "Parsing calendar files...\nFound meeting slot: 2024-01-17 11:00:00\nCreated meeting_scheduled.ics with scheduled meeting\n",
+    "seconds": 0.1
+  },
+  "task": "constraints-scheduling",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "g_scheduled.ics'), mode = 'r', buffering = -1\nencoding = 'utf-8', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/meeting_scheduled.ics'\n\n/root/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:537: FileNotFoundError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_structure_event_title_attendees_duration_window\nFAILED ../tests/test_outputs.py::test_constraints_conflicts_business_hours - ...\nFAILED ../tests/test_outputs.py::test_earliest_tiebreakers_and_carol_buffer\n============================== 3 failed in 0.10s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)\n Downloading cpython-3.13.9-linux-x86_64-gnu (download)\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 11ms\n",
+    "reward": 0.0,
+    "seconds": 10.4
+  }
+}

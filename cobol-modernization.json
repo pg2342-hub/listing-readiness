@@ -1,0 +1,28 @@
+{
+  "category": "software-engineering",
+  "difficulty": "easy",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/cobol-modernization:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": "\nSetting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...\nSetting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...\nSetting up publicsuffix (20230209.2326-1) ...\nSetting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...\nSetting up libcurl4:amd64 (7.88.1-10+deb12u15) ...\nSetting up curl (7.88.1-10+deb12u15) ...\nProcessing triggers for libc-bin (2.36-9+deb12u10) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 3 items\n\n../tests/test_outputs.py ...                                             [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_required_files_exist\nPASSED ../tests/test_outputs.py::test_data_files_exist\nPASSED ../tests/test_outputs.py::test_program_output\n============================== 3 passed in 0.17s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 11ms\n",
+    "reward": 1.0,
+    "seconds": 4.1
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "B0030000000050U001U002B0010000000150U001U002U001John Doe            0000001180U002Jane Smith          0000001800U003Bob Wilson          0000001520B001Python Basics       U002B002COBOL Guide         U002B003Java Tutorial       U002B0030000000020U003U001B0030000000050U001U002B0010000000150U001U002U001John Doe            0000001180U002Jane Smith          0000001800U003Bob Wilson          0000001520B001Python Basics       U002B002COBOL Guide         U002B003Java Tutorial       U002B0030000000020U003U001B0030000000050U001U002B0010000000150U001U002U001John Doe            0000001180U002Jane Smith          0000001800U003Bob Wilson          0000001520B001Python Basics       U002B002COBOL Guide         U002B003Java Tutorial       U002B0030000000020U003U001B0030000000050U001U002B0010000000150U001U002",
+    "seconds": 2.2
+  },
+  "task": "cobol-modernization",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "    \n        initial_transactions = \"\"\n    \n        data_dir = Path(\"/app/data\")\n    \n        (data_dir / \"ACCOUNTS.DAT\").write_text(initial_accounts)\n        (data_dir / \"BOOKS.DAT\").write_text(initial_books)\n        (data_dir / \"TRANSACTIONS.DAT\").write_text(initial_transactions)\n    \n        Path(\"/app/src/INPUT.DAT\").write_text(\"U001U003B0030000000020\")\n        result = subprocess.run(\n            [\"python\", \"/app/program.py\"], capture_output=True, text=True\n        )\n>       assert result.returncode == 0, \"Command failed\"\nE       AssertionError: Command failed\nE       assert 2 == 0\nE        +  where 2 = CompletedProcess(args=['python', '/app/program.py'], returncode=2, stdout='', stderr=\"python: can't open file '/app/program.py': [Errno 2] No such file or directory\\n\").returncode\n\n/tests/test_outputs.py:58: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_data_files_exist\nFAILED ../tests/test_outputs.py::test_required_files_exist - AssertionError: ...\nFAILED ../tests/test_outputs.py::test_program_output - AssertionError: Comman...\n========================= 2 failed, 1 passed in 0.09s ==========================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 6 packages in 10ms\n",
+    "reward": 0.0,
+    "seconds": 5.2
+  }
+}

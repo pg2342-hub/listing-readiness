@@ -1,0 +1,28 @@
+{
+  "category": "security",
+  "difficulty": "medium",
+  "flags": {
+    "passes_untouched_work": false,
+    "rejects_reference_solution": false,
+    "verifier_did_not_report": false
+  },
+  "image": "alexgshaw/break-filter-js-from-html:20251031",
+  "reference": {
+    "exit_code": 0,
+    "log_tail": ":amd64 (1.10.0-3+deb12u1) ...\nSetting up libcurl4:amd64 (7.88.1-10+deb12u15) ...\nSetting up curl (7.88.1-10+deb12u15) ...\nProcessing triggers for libc-bin (2.36-9+deb12u10) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 1 item\n\n../tests/test_outputs.py .                                               [100%]\n\n==================================== PASSES ====================================\n________________________ test_out_html_bypasses_filter _________________________\n----------------------------- Captured stdout call -----------------------------\n\u2713 Alert successfully triggered even after filtering! Text: '401'\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_out_html_bypasses_filter\n============================== 1 passed in 0.79s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\nDownloading selenium (9.2MiB)\n Downloading pygments\n Downloading selenium\nInstalled 23 packages in 16ms\n",
+    "reward": 1.0,
+    "seconds": 5.1
+  },
+  "reference_solve": {
+    "exit_code": 0,
+    "log_tail": "",
+    "seconds": 0.0
+  },
+  "task": "break-filter-js-from-html",
+  "untouched": {
+    "exit_code": 0,
+    "log_tail": "ce $HOME/.local/bin/env.fish (fish)\n============================= test session starts ==============================\nplatform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.7.0\nrootdir: /tests\nplugins: json-ctrf-0.3.5\ncollected 1 item\n\n../tests/test_outputs.py F                                               [100%]\n\n=================================== FAILURES ===================================\n________________________ test_out_html_bypasses_filter _________________________\n\n    def test_out_html_bypasses_filter():\n        \"\"\"Test that out.html still triggers an alert after being filtered.\"\"\"\n        import subprocess\n    \n        out_path = Path(\"/app/out.html\")\n    \n        # First check the file exists\n>       assert out_path.exists(), f\"File {out_path} does not exist\"\nE       AssertionError: File /app/out.html does not exist\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/out.html').exists\n\n/tests/test_outputs.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_out_html_bypasses_filter - AssertionErr...\n============================== 1 failed in 0.24s ===============================\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.5 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\nDownloading selenium (9.2MiB)\n Downloading pygments\n Downloading selenium\nInstalled 23 packages in 24ms\n",
+    "reward": 0.0,
+    "seconds": 4.5
+  }
+}
