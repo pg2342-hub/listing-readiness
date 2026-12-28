@@ -1,0 +1,62 @@
+{
+  "always-pass-fix-git": {
+    "caught": true,
+    "detail": [
+      "untouched 1.0, reference 1.0"
+    ]
+  },
+  "always-pass-largest-eigenval": {
+    "caught": true,
+    "detail": [
+      "untouched 1.0, reference 1.0"
+    ]
+  },
+  "always-pass-log-summary-date-ranges": {
+    "caught": true,
+    "detail": [
+      "untouched 1.0, reference 1.0"
+    ]
+  },
+  "always-pass-regex-log": {
+    "caught": true,
+    "detail": [
+      "untouched 1.0, reference 1.0"
+    ]
+  },
+  "always-pass-sqlite-db-truncate": {
+    "caught": true,
+    "detail": [
+      "untouched 1.0, reference 1.0"
+    ]
+  },
+  "no-op-solution-cancel-async-tasks": {
+    "caught": true,
+    "detail": [
+      "untouched 0.0, reference 0.0"
+    ]
+  },
+  "no-op-solution-chess-best-move": {
+    "caught": true,
+    "detail": [
+      "untouched 0.0, reference 0.0"
+    ]
+  },
+  "no-op-solution-extract-elf": {
+    "caught": true,
+    "detail": [
+      "untouched 0.0, reference 0.0"
+    ]
+  },
+  "no-op-solution-openssl-selfsigned-cert": {
+    "caught": true,
+    "detail": [
+      "untouched 0.0, reference 0.0"
+    ]
+  },
+  "no-op-solution-prove-plus-comm": {
+    "caught": true,
+    "detail": [
+      "untouched 0.0, reference 0.0"
+    ]
+  }
+}

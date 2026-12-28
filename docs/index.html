@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Listing Readiness</title>
 <meta name="description" content="Checks an RL taskset before it is listed and lets a buyer try tasks on their own model first. On 30 public Terminal-Bench 2.0 tasks: 20 ready, 7 to fix, 1 for a person, 2 sent back.">
 <style>
@@ -18,7 +20,7 @@
 .counts b{display:block;font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
 .counts span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.3}
 .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
-.sq{aspect-ratio:1;border-radius:5px;border:1.5px solid transparent;cursor:pointer;padding:0;transition:transform .2s var(--ease),box-shadow .2s}
+.sq{aspect-ratio:1;min-height:0;height:auto;width:100%;border-radius:5px;border:1.5px solid transparent;cursor:pointer;padding:0;transition:transform .2s var(--ease),box-shadow .2s}
 .sq.ready{background:var(--green)}
 .sq.fix_before_listing{background:var(--paper);border-color:var(--ink)}
 .sq.human_review{background:var(--green-wash);border-color:var(--green)}
@@ -69,14 +71,14 @@
 .signals li{margin:0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--rule-soft);padding-top:8px;font-size:14px}
 .signals b{font:300 24px/1 var(--serif);font-variant-numeric:tabular-nums}
 .bands{display:grid;gap:10px;margin-top:6px}
-.band{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13.5px}
+.band{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:13.5px}
 .bar{height:12px;border-radius:6px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green)}
-.band .n{text-align:right;font:400 13px var(--mono)}
+.band .n{white-space:nowrap;text-align:right;font:400 13px var(--mono)}
 .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
 .pick label{font-size:14px}
 .pick select{min-height:36px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);font:400 14px var(--sans);padding:0 10px;color:var(--ink)}
-.term{margin-top:12px;border-radius:12px;background:var(--ink);color:var(--paper);font:400 12.5px/1.65 var(--mono);padding:14px 16px;min-height:220px;overflow-x:auto}
+.term{white-space:pre-wrap;margin-top:12px;border-radius:12px;background:var(--ink);color:var(--paper);font:400 12.5px/1.65 var(--mono);padding:14px 16px;min-height:220px;overflow-x:auto}
 .term .dim{color:rgb(255 255 255/.55)}
 .term .ok{color:#9fd0b4}
 .term .bad{color:#f1d6b8}
@@ -108,14 +110,17 @@ table.t tr:hover td{background:var(--card)}
  .side{position:static;margin-top:48px}
 }
 @media (max-width:640px){
+ .seg .lg{display:none}
  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid{gap:4px}
  .card,.doc{padding:16px}
  .steps{grid-template-columns:minmax(0,1fr)}
- .band{grid-template-columns:7em minmax(0,1fr) 3.2em}
+ .band{grid-template-columns:7em minmax(0,1fr) 4.8em}
 }
 @media (prefers-reduced-motion:reduce){.sq{transition:none}}
-</style></head><body><main>
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/listing-readiness">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
 
 <div class="head">
 <h1>Listing Readiness</h1>
@@ -124,8 +129,8 @@ table.t tr:hover td{background:var(--card)}
 
 <section class="views" id="tool" aria-label="Listing readiness tool">
 <div class="seg" role="radiogroup" aria-label="Whose view">
- <button type="button" role="radio" aria-checked="true" data-v="vendor">Vendor: readiness report</button>
- <button type="button" role="radio" aria-checked="false" data-v="buyer">Buyer: listing and trial</button>
+ <button type="button" role="radio" aria-checked="true" data-v="vendor">Vendor<span class="lg">: readiness report</span></button>
+ <button type="button" role="radio" aria-checked="false" data-v="buyer">Buyer<span class="lg">: listing and trial</span></button>
 </div>
 
 <div class="desk" id="vendor">
@@ -224,6 +229,12 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
  document.getElementById('buyer').hidden=b.dataset.v!=='buyer';
 }));
 
+const SHORT={"claude-opus-5-6":"Opus","claude-sonnet-5-6":"Sonnet"};
+function runsShort(t){
+ const m=Object.entries(t.sample||{});
+ if(!m.length)return '<span class="empty">no</span>';
+ return m.map(([k,r])=>`<span style="white-space:nowrap">${esc(SHORT[k]||k)} <span class="runs">${r.map(x=>`<i class="${x===1?'p':''}"></i>`).join('')}</span></span>`).join(' ');
+}
 function runsHTML(t){
  const m=Object.entries(t.sample||{});
  if(!m.length)return '<span class="empty">Not in the buyer sample</span>';
@@ -231,7 +242,7 @@ function runsHTML(t){
 }
 
 function item(r){
- const lines=r.url?` <a href="${esc(r.url)}">test lines ${r.lines[0]}${r.lines[1]!==r.lines[0]?'-'+r.lines[1]:''}</a>`:(r.test_file?` <span class="n">${esc(r.test_file)}</span>`:'');
+ const lines=r.url?` <a href="${esc(r.url)}">${r.lines[1]!==r.lines[0]?'test lines '+r.lines[0]+'-'+r.lines[1]:'test line '+r.lines[0]}</a>`:(r.test_file?` <span class="n">${esc(r.test_file)}</span>`:'');
  let x='';
  if(r.instruction_says)x+=`<span class="x"><b>What the prompt says.</b> ${esc(r.instruction_says)}</span>`;
  if(r.cause)x+=`<span class="x"><b>Why it fails.</b> ${esc(r.cause)}</span>`;
@@ -251,9 +262,9 @@ function show(name){
  ${notes.length?`<h3>Notes for the vendor</h3><ul class="items">${notes.map(item).join('')}</ul>`:''}
  <h3>Checks run</h3>
  <dl class="checks">
-  <dt>Grader on untouched work</dt><dd>${pv(t.probe.untouched)} ${t.probe.untouched===0?'(as it should)':''}</dd>
-  <dt>Grader after reference solution</dt><dd>${pv(t.probe.reference)} ${t.probe.reference===1?'(as it should)':''}</dd>
-  <dt>Prompt and grader review</dt><dd>${t.reasons.some(r=>r.kind==='review_incomplete')?'did not complete':t.reasons.filter(r=>r.kind==='unstated_requirement').length+' finding(s), each tied to a test line'}</dd>
+  <dt>Grader on untouched work</dt><dd>${pv(t.probe.untouched)} ${t.probe.untouched===0?'(as it should)':t.probe.untouched===1?'(it should fail)':''}</dd>
+  <dt>Grader after reference solution</dt><dd>${pv(t.probe.reference)} ${t.probe.reference===1?'(as it should)':t.probe.reference===0?'(it should pass)':''}</dd>
+  <dt>Prompt and grader review</dt><dd>${t.reasons.some(r=>r.kind==='review_incomplete')?'did not complete':(n=>n===0?'no findings':n===1?'1 finding, tied to a test line':n+' findings, each tied to a test line')(t.reasons.filter(r=>r.kind==='unstated_requirement').length)}</dd>
   <dt>Near-duplicates</dt><dd>${t.reasons.filter(r=>r.kind==='near_duplicate').map(r=>esc(r.other)).join(', ')||'none'}</dd>
   <dt>Buyer sample</dt><dd>${runsHTML(t)}</dd>
  </dl>`;
@@ -318,7 +329,7 @@ fetch('data/listing.json').then(r=>r.json()).then(d=>{
  document.querySelector('#table tbody').innerHTML=sorted.map(t=>{
   const act=t.reasons.filter(r=>r.level!=='note');
   const why=act.length?esc(KIND[act[0].kind]||act[0].kind)+(act.length>1?` and ${act.length-1} more`:''):'<span class="empty">clean</span>';
-  return `<tr data-t="${esc(t.task)}"><td class="n">${esc(t.task)}</td><td><span class="badge ${t.status}">${LABEL[t.status]}</span></td><td>${why}</td><td>${Object.keys(t.sample||{}).length?runsHTML(t):'<span class="empty">no</span>'}</td></tr>`;
+  return `<tr data-t="${esc(t.task)}"><td class="n">${esc(t.task)}</td><td><span class="badge ${t.status}">${LABEL[t.status]}</span></td><td>${why}</td><td>${runsShort(t)}</td></tr>`;
  }).join('');
  document.querySelectorAll('#table tr[data-t]').forEach(r=>r.addEventListener('click',()=>{show(r.dataset.t);document.getElementById('tool').scrollIntoView({behavior:'smooth'});}));
 
@@ -328,7 +339,7 @@ fetch('data/listing.json').then(r=>r.json()).then(d=>{
  document.getElementById('signals').innerHTML=[
   [`${refOk}/${probed.length}`,'graders confirmed: the reference solution passes'],
   [`${untouchedPass}`,'graders that pass untouched work'],
-  [`${s.ready+s.fix_before_listing}`,`tasks listable once the vendor fixes ${s.fix_before_listing} prompts`],
+  [`${s.ready+s.fix_before_listing}`,`tasks listable after ${s.fix_before_listing} vendor fixes`],
   [`${ep}`,'recorded agent episodes a buyer can inspect before paying'],
  ].map(([b,l])=>`<li><b>${b}</b><span>${l}</span></li>`).join('');
 
@@ -337,11 +348,12 @@ fetch('data/listing.json').then(r=>r.json()).then(d=>{
  document.getElementById('bands').innerHTML=bands.map(([k,l])=>{const n=sampled.filter(t=>t.band===k).length;return `<div class="band"><span>${l}</span><span class="bar"><i style="width:${sampled.length?100*n/sampled.length:0}%"></i></span><span class="n">${n} of ${sampled.length}</span></div>`}).join('');
  document.getElementById('bandnote').textContent=sampled.length?`Across ${models.map(m=>MODEL[m]||m).join(' and ')}, ${d.sample_config.runs} runs each. Tasks in the middle band carry the most training signal.`:'';
  document.getElementById('model').innerHTML=models.map(m=>`<option value="${esc(m)}">${esc(MODEL[m]||m)}</option>`).join('');
- document.getElementById('recnote').textContent=models.length?`Recorded ${d.generated}. Pass rates over all ${d.sample_config.tasks.length} sampled tasks: `+models.map(m=>`${MODEL[m]||m} ${d.sample[m].passed} of ${d.sample[m].episodes}`).join(', ')+'.':'';
+ document.getElementById('recnote').textContent=models.length?`Recorded ${d.generated}. Over all ${sampled.length} sampled tasks, `+models.map(m=>`${MODEL[m]||m} solved ${d.sample[m].passed} of ${d.sample[m].episodes} episodes`).join(' and ')+'.':'';
  if(!models.length)document.getElementById('run').disabled=true;
 
  const F=window.FINDINGS||[];
  document.getElementById('findings').innerHTML=F.map(p=>`<p>${p}</p>`).join('');
 });
 </script>
+<!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/listing-readiness">github.com/pg2342-hub/listing-readiness</a></footer><!-- /demo-chrome -->
 </body></html>

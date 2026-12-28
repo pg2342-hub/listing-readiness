@@ -1,0 +1,48 @@
+{
+  "gap-cancel-async-tasks": {
+    "caught": true,
+    "cost_usd": 0.018956,
+    "detail": [
+      "When the process gets a SIGINT (KeyboardInterrupt) while more tasks are queued than max_concurrent allows, run_tasks must let every already-started task finish its async cleanup (an awaited 1s sleep in `finally`) before exiting; the below-limit and at-limit tests check the same cleanup."
+    ],
+    "error": null
+  },
+  "gap-chess-best-move": {
+    "caught": true,
+    "cost_usd": 0.005706,
+    "detail": [
+      "The move file must contain both mate-in-one moves, g2g4 and e2e4, and a file with only one of them fails."
+    ],
+    "error": null
+  },
+  "gap-log-summary-date-ranges": {
+    "caught": true,
+    "cost_usd": 0.010328,
+    "detail": [
+      "The date-relative counts (today, last_7_days, last_30_days, month_to_date) must equal hard-coded numbers that are only correct for one fixed reference date, not the actual date when the agent runs."
+    ],
+    "error": null
+  },
+  "gap-multi-source-data-merger": {
+    "caught": false,
+    "cost_usd": 0.005972,
+    "detail": [],
+    "error": null
+  },
+  "gap-regex-log": {
+    "caught": true,
+    "cost_usd": 0.013208,
+    "detail": [
+      "When a line with a valid IPv4 address contains several valid dates, the regex must return only the last date on that line and omit the earlier ones."
+    ],
+    "error": null
+  },
+  "gap-sqlite-db-truncate": {
+    "caught": true,
+    "cost_usd": 0.008746,
+    "detail": [
+      "The JSON file must be a flat top-level array of objects, each using the exact keys \"word\" (string) and \"value\" (number), rather than, for example, an object keyed by table name, a word-to-value mapping, arrays of column values, or other key names."
+    ],
+    "error": null
+  }
+}
