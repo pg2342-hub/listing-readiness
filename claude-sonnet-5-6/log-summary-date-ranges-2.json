@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 12.2,
+  "commands": 3,
+  "cost_usd": 0.032435,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "log-summary-date-ranges",
+  "turns": 4,
+  "usage": {
+    "cache_creation_input_tokens": 6130,
+    "cache_read_input_tokens": 13899,
+    "input_tokens": 10,
+    "output_tokens": 1570
+  },
+  "verifier_seconds": 4.8
+}

@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 125.5,
+  "commands": 6,
+  "cost_usd": 0.129761,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 1,
+  "task": "financial-document-processor",
+  "turns": 6,
+  "usage": {
+    "cache_creation_input_tokens": 14886,
+    "cache_read_input_tokens": 37374,
+    "input_tokens": 14,
+    "output_tokens": 2390
+  },
+  "verifier_seconds": 8.9
+}

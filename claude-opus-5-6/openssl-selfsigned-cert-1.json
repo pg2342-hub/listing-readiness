@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 22.8,
+  "commands": 2,
+  "cost_usd": 0.053829,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 1,
+  "task": "openssl-selfsigned-cert",
+  "turns": 3,
+  "usage": {
+    "cache_creation_input_tokens": 3312,
+    "cache_read_input_tokens": 2785,
+    "input_tokens": 8,
+    "output_tokens": 1834
+  },
+  "verifier_seconds": 4.4
+}

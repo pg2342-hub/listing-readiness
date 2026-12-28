@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 294.7,
+  "commands": 4,
+  "cost_usd": 0.581042,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "adaptive-rejection-sampler",
+  "turns": 5,
+  "usage": {
+    "cache_creation_input_tokens": 26231,
+    "cache_read_input_tokens": 57896,
+    "input_tokens": 12,
+    "output_tokens": 21913
+  },
+  "verifier_seconds": 7.8
+}

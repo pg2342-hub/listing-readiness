@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 44.1,
+  "commands": 7,
+  "cost_usd": 0.142069,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "gcode-to-text",
+  "turns": 7,
+  "usage": {
+    "cache_creation_input_tokens": 14634,
+    "cache_read_input_tokens": 50776,
+    "input_tokens": 16,
+    "output_tokens": 2934
+  },
+  "verifier_seconds": 4.6
+}

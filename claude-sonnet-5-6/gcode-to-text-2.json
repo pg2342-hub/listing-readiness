@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 444.8,
+  "commands": 13,
+  "cost_usd": 0.171022,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 0.0,
+  "run": 2,
+  "task": "gcode-to-text",
+  "turns": 13,
+  "usage": {
+    "cache_creation_input_tokens": 25576,
+    "cache_read_input_tokens": 144963,
+    "input_tokens": 28,
+    "output_tokens": 9253
+  },
+  "verifier_seconds": 4.2
+}
