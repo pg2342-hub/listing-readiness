@@ -1,5 +1,12 @@
 {
-  "adaptive-rejection-sampler": [],
+  "adaptive-rejection-sampler": [
+    {
+      "file": "solution/solve.sh",
+      "kind": "drift",
+      "level": "warn",
+      "text": "Pins 2 exact package versions against a live apt mirror (r-base-core=4.3.3-2build2, r-base=4.3.3-2build2); the step fails once the mirror moves on."
+    }
+  ],
   "break-filter-js-from-html": [],
   "build-cython-ext": [
     {
@@ -20,7 +27,7 @@
       "file": "solution/solve.sh",
       "kind": "drift",
       "level": "warn",
-      "text": "Pins exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419); the step fails once the mirror moves on."
+      "text": "Pins 5 exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419, dpkg-dev=1.22.21, devscripts=2.25.15+deb13u1); the step fails once the mirror moves on."
     }
   ],
   "cancel-async-tasks": [],
@@ -34,7 +41,7 @@
       "file": "solution/solve.sh",
       "kind": "drift",
       "level": "warn",
-      "text": "Pins exact package versions against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
+      "text": "Pins 1 exact package version against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
     }
   ],
   "fix-code-vulnerability": [],

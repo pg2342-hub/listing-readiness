@@ -36,9 +36,10 @@ function lintFiles(files){
    if(named.length)add("warn","drift",`Installs ${named.join(", ")} without a pinned version.`,path);
    if(local.length)add("warn","drift","Installs a local package, which pulls its dependencies at whatever versions are current that day.",path);
   }
-  const am=text.match(/\bapt(-get)?\s+install\b/);
-  if(am){ const block=text.slice(am.index).split(/(?<!\\)\n(?!\s)/)[0]; const pins=block.match(/\b[a-z0-9][a-z0-9.+-]*=\d[^\s\\]*/g)||[];
-   if(pins.length)add("warn","drift",`Pins exact package versions against a live apt mirror (${pins.slice(0,3).join(", ")}); the step fails once the mirror moves on.`,path); }
+  const pins=[];
+  for(const am of text.matchAll(/\bapt(-get)?\s+install\b/g)){ const block=text.slice(am.index).split(/(?<!\\)\n(?!\s)/)[0]; pins.push(...(block.match(/\b[a-z0-9][a-z0-9.+-]*=\d[^\s\\]*/g)||[])); }
+  const up=[...new Set(pins.map(p=>p.replace(/[;,)]+$/,"")))];
+  if(up.length)add("warn","drift",`Pins ${up.length} exact package version${up.length>1?"s":""} against a live apt mirror (${up.join(", ")}); the step fails once the mirror moves on.`,path);
   for(const m of text.matchAll(/\bgit\s+clone\b([^\n;&|]*)/g)){
    const after=text.slice(m.index+m[0].length,m.index+m[0].length+200);
    if(new RegExp(REMOTE).test(m[1])&&!m[1].includes("--branch")&&!m[1].includes("-b ")&&!after.includes("checkout"))add("warn","drift","Clones a repository at whatever its default branch holds today.",path);

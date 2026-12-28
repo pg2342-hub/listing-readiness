@@ -1,8 +1,9 @@
 <!doctype html><html lang="en"><head>
 <!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Listing Readiness</title>
-<meta name="description" content="Checks an RL taskset before it is listed and lets a buyer try tasks on their own model first. On 30 public Terminal-Bench 2.0 tasks: 20 ready, 7 to fix, 1 for a person, 2 sent back.">
+<meta name="description" content="Checks an RL taskset before it is listed and lets a buyer try tasks on a model first. On 30 public Terminal-Bench 2.0 tasks: 20 ready, 7 to fix, 1 for a person, 2 sent back.">
 <style>
 .head h1{margin:24px 0 12px}
 .head .lead{max-width:50em;margin:0}
@@ -121,11 +122,12 @@ table.t tr:hover td{background:var(--card)}
 @media (prefers-reduced-motion:reduce){.sq{transition:none}}
 </style></head><body>
 <!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/listing-readiness">Code on GitHub</a></header><!-- /demo-chrome -->
+
 <main>
 
 <div class="head">
 <h1>Listing Readiness</h1>
-<p class="lead">Checks a reinforcement learning taskset before it goes on sale, tells the vendor exactly what to fix, and lets a buyer try a few tasks on their own model before paying. Loaded with 30 public Terminal-Bench 2.0 tasks, each run for real in its own container.</p>
+<p class="lead">Checks a reinforcement learning taskset before it goes on sale, tells the vendor what to fix, and lets a buyer try a few tasks on a model before paying. Loaded with 30 public Terminal-Bench 2.0 tasks, each run for real in its own container.</p>
 </div>
 
 <section class="views" id="tool" aria-label="Listing readiness tool">
@@ -188,7 +190,7 @@ table.t tr:hover td{background:var(--card)}
  <div class="steps">
   <div class="step"><h3>1. Code checks</h3><p>Required files, a grader that writes a reward, and steps that install whatever a live package mirror serves that day. Seconds, no containers, no model.</p><div class="c">lr/lint.py, also in the browser</div></div>
   <div class="step"><h3>2. Grader probe</h3><p>Runs each task's grader twice in a fresh container: on the untouched environment, which must fail, and after the reference solution, which must pass.</p><div class="c">lr/probe.py, no model calls</div></div>
-  <div class="step"><h3>3. Prompt and grader review</h3><p>Claude Opus 5.6 lists requirements the tests enforce that the instruction never states. Code keeps a finding only if its quoted test line really sits at the cited lines.</p><div class="c">lr/align.py, Batch API, $0.45 for 30 tasks</div></div>
+  <div class="step"><h3>3. Prompt and grader review</h3><p>Claude Opus 5.6 lists requirements the tests enforce that the instruction never states. Code keeps a finding only if its quoted test line sits within two lines of the cited lines.</p><div class="c">lr/align.py, Batch API, $0.45 for 30 tasks</div></div>
   <div class="step"><h3>4. Buyer sample</h3><p>Claude agents work each task in its container with a bash tool, capped at 30 turns and 15 minutes, twice per model, scored by the vendor's grader.</p><div class="c">lr/agent.py, plus near-duplicates in lr/dupes.py</div></div>
  </div>
  </section>
@@ -259,8 +261,8 @@ function show(name){
  const pv=v=>v===null||v===undefined?'not run':v===1?'pass':'fail';
  document.getElementById('report').innerHTML=`
  <div class="dhead"><div><h2>${esc(t.task)}</h2><div class="meta">${esc(t.category||'')} · ${esc(t.difficulty||'')} · <a href="${esc(t.url)}">source</a></div></div><span class="badge ${t.status}">${LABEL[t.status]}</span></div>
- <h3>${act.length?'What to fix before listing':'Nothing blocks this listing'}</h3>
- ${act.length?`<ul class="items">${act.map(item).join('')}</ul>`:'<p class="empty">Every check came back clean. It can be listed as is.</p>'}
+ <h3>${act.length?'What to fix before listing':'Nothing blocks listing'}</h3>
+ ${act.length?`<ul class="items">${act.map(item).join('')}</ul>`:(notes.length?'<p class="empty">It can be listed as is. The notes below are worth a look.</p>':'<p class="empty">Every check came back clean. It can be listed as is.</p>')}
  ${notes.length?`<h3>Notes for the vendor</h3><ul class="items">${notes.map(item).join('')}</ul>`:''}
  <h3>Checks run</h3>
  <dl class="checks">
@@ -306,7 +308,7 @@ function replay(){
  let i=0, solved=0, cost=0;
  const step=()=>{
   if(i>=pick.length){
-   term.innerHTML+=`\n<span class="${solved>=3?'ok':'bad'}">${solved} of ${pick.length} solved on the first run</span><span class="dim">, about $${cost.toFixed(2)} in model cost for these episodes.</span>\n<span class="dim">Run it live on your own model with the buyer-sample workflow.</span>`;
+   term.innerHTML+=`\n<span class="${solved>=3?'ok':'bad'}">${solved} of ${pick.length} solved on the first run</span><span class="dim">, about $${cost.toFixed(2)} in model cost for these episodes.</span>\n<span class="dim">Run it live with the buyer-sample workflow.</span>`;
    btn.disabled=false; replaying=false; return;
   }
   const t=pick[i], r=D.sample[m].tasks[t], ok=r.rewards[0]===1; solved+=ok?1:0; cost+=r.cost_usd/r.rewards.length;
@@ -342,7 +344,7 @@ fetch('data/listing.json').then(r=>r.json()).then(d=>{
   [`${refOk}/${probed.length}`,'graders confirmed: the reference solution passes'],
   [`${untouchedPass}`,'graders that pass untouched work'],
   [`${s.ready+s.fix_before_listing}`,`tasks listable after ${s.fix_before_listing} vendor fixes`],
-  [`${ep}`,'recorded agent episodes a buyer can inspect before paying'],
+  [`${ep}`,'recorded agent episodes a buyer can see scores for before paying'],
  ].map(([b,l])=>`<li><b>${b}</b><span>${l}</span></li>`).join('');
 
  const sampled=d.tasks.filter(t=>t.band!=='not_sampled');

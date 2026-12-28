@@ -76,12 +76,13 @@ def lint_files(files: dict[str, str]) -> list[dict]:
                 add("warn", "drift", f"Installs {', '.join(named)} without a pinned version.", path)
             if local:
                 add("warn", "drift", "Installs a local package, which pulls its dependencies at whatever versions are current that day.", path)
-        if re.search(r"\bapt(-get)?\s+install\b", text):
-            block = text[re.search(r"\bapt(-get)?\s+install\b", text).start():]
-            block = re.split(r"(?<!\\)\n(?!\s)", block, maxsplit=1)[0]
-            pins = APT_PIN.findall(block)
-            if pins:
-                add("warn", "drift", f"Pins exact package versions against a live apt mirror ({', '.join(pins[:3])}); the step fails once the mirror moves on.", path)
+        pins = []
+        for am in re.finditer(r"\bapt(-get)?\s+install\b", text):
+            block = re.split(r"(?<!\\)\n(?!\s)", text[am.start():], maxsplit=1)[0]
+            pins += APT_PIN.findall(block)
+        pins = list(dict.fromkeys(p.rstrip(";,)") for p in pins))
+        if pins:
+            add("warn", "drift", f"Pins {len(pins)} exact package version{'s' if len(pins) > 1 else ''} against a live apt mirror ({', '.join(pins)}); the step fails once the mirror moves on.", path)
         for m in CLONE.finditer(text):
             remote = re.search(REMOTE, m.group(1))
             if remote and "--branch" not in m.group(1) and "-b " not in m.group(1) and "checkout" not in text[m.end():m.end() + 200]:

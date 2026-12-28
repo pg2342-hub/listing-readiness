@@ -24,7 +24,10 @@ def readiness(probe: dict | None, align: dict | None, dupes: list[dict], diag: d
         if f["passes_untouched_work"]:
             reasons.append({"kind": "grader_passes_untouched", "level": SEND_BACK,
                             "text": "The grader gives full reward to the untouched environment, so an agent can pass without doing the task."})
-        if f["rejects_reference_solution"]:
+        if f.get("verifier_did_not_report"):
+            reasons.append({"kind": "grader_silent", "level": HUMAN,
+                            "text": "The grader did not write a reward in one of the probe runs, so a person checks it."})
+        elif f["rejects_reference_solution"]:
             reasons.append({"kind": "grader_rejects_reference", "level": SEND_BACK,
                             "text": "The grader fails the task's own reference solution, so correct work can be scored as a failure.",
                             **({"cause": diag["cause"], "fix": diag["fix"]} if diag else {})})

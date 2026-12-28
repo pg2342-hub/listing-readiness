@@ -1,6 +1,6 @@
 # listing-readiness
 
-Checks a reinforcement learning taskset before it is listed for sale, tells the vendor what to fix, and lets a buyer try a few tasks on their own model before paying.
+Checks a reinforcement learning taskset before it is listed for sale, tells the vendor what to fix, and lets a buyer try a few tasks on a model before paying.
 
 Demo page: https://pranavgudise.dev/listing-readiness/
 
@@ -12,19 +12,19 @@ It runs on 30 public [Terminal-Bench 2.0](https://github.com/laude-institute/ter
 |---|---|---|
 | Code checks (`lr/lint.py`, `docs/lint.js`) | Required files, a grader that writes a reward, and drift risk: steps in the solution or grader that install whatever a live package index or mirror serves today | Free, seconds |
 | Grader probe (`lr/probe.py`) | Runs the task's own grader on the untouched environment (must fail) and after the reference solution (must pass) | Free, about a minute per task |
-| Prompt and grader review (`lr/align.py`) | Claude Opus 5.6 lists requirements the tests enforce that the instruction never states. Code keeps a finding only if its quoted test line sits at the cited lines | $0.45 for 30 tasks (Batch API) |
+| Prompt and grader review (`lr/align.py`) | Claude Opus 5.6 lists requirements the tests enforce that the instruction never states. Code keeps a finding only if its quoted test line sits within two lines of the cited lines | $0.45 for 30 tasks (Batch API) |
 | Near-duplicates (`lr/dupes.py`) | TF-IDF similarity of each instruction against all 89 public tasks, with a stricter bar across categories | Free |
-| Buyer sample (`lr/agent.py`) | Claude agents work each task in its container with a bash tool (30 turns, 15 minutes), twice per model, scored by the task's own grader | A few cents per episode |
+| Buyer sample (`lr/agent.py`) | Claude agents work each task in its container with a bash tool (30 turns, 15 minutes), twice per model, scored by the task's own grader | About 9 cents per episode on average |
 
 Each task gets one status: **ready**, **fix before listing** (a test expects something the prompt never says, a missing piece, or a near-duplicate), **person reviews** (the automated review did not complete), or **send back** (the grader passes untouched work or fails the reference solution).
 
 ## Results on the 30 tasks
 
 - 20 ready, 7 fix before listing, 1 for a person, 2 sent back.
-- Both send-backs are environment drift, found by the probe and explained with the `diagnose` workflow: one reference solution pins a package version the Debian mirror no longer serves, and one grader runs an upstream test suite that now fails inside an unpinned dependency. The code checks flag both, plus one more task that still passes today.
+- Both send-backs are environment drift, found by the probe and explained with the `diagnose` workflow: one reference solution pins a package version the Debian mirror no longer serves, and one grader runs an upstream test suite that now fails inside an unpinned dependency. The code checks flag both, plus two more tasks that still pass today.
 - The review found 13 requirements, across 8 tasks, that would fail a reasonable solution; every one is tied to a test file and line.
-- Buyer sample, 112 episodes on 28 tasks: Claude Opus 5.6 and Claude Sonnet 5.6 solved 23 tasks in all four episodes each, including both tasks labeled hard; 3 split, and both models declined 2 security tasks every time. A buyer training models like these would pay mostly for tasks that teach them nothing new.
-- Model spend for everything was about $12 ($0.45 review, $10.26 agent episodes, the rest planted cases and a discarded batch from a bug in the agent loop).
+- Buyer sample, 112 episodes on 28 tasks: Claude Opus 5.6 and Claude Sonnet 5.6 solved 23 tasks in all four episodes each, including both tasks labeled hard; 3 split, and both models declined 2 security tasks every time. Only 3 of 28 landed in the band that carries training signal for these models.
+- Recorded model spend was $10.77 ($0.45 review, $10.26 agent episodes, $0.06 planted review cases), plus about $1.30 for a batch discarded after fixing a bug in the agent loop.
 - Results live in `results/` and the merged report in `docs/data/listing.json`.
 
 ## Checking the checker

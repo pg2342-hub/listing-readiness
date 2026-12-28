@@ -2,7 +2,7 @@
   "drift-apt-pinned": {
     "caught": true,
     "detail": [
-      "Pins exact package versions against a live apt mirror (jq=1.7.1-3); the step fails once the mirror moves on."
+      "Pins 1 exact package version against a live apt mirror (jq=1.7.1-3); the step fails once the mirror moves on."
     ]
   },
   "drift-clone-default-branch": {

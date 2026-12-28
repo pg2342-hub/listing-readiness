@@ -40,7 +40,7 @@ submission:
 # The buyer's "try a few tasks before you buy" sample: 10 tasks, 2 models, 2 runs each.
 sample:
   # Every task except the two whose reference solution fails today (their grader cannot score a correct run).
-  # Run in two batches: the first ten, then the rest.
+  # Run in two batches: the first ten tasks below, then the remaining eighteen.
   tasks:
     - fix-git
     - cobol-modernization

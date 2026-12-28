@@ -1024,6 +1024,12 @@
           "test_file": "tests/test_outputs.py",
           "text": "Each sample file that exists must contain at least 100 samples.",
           "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L169-L171"
+        },
+        {
+          "kind": "drift_risk",
+          "level": "note",
+          "test_file": "solution/solve.sh",
+          "text": "Pins 2 exact package versions against a live apt mirror (r-base-core=4.3.3-2build2, r-base=4.3.3-2build2); the step fails once the mirror moves on."
         }
       ],
       "sample": {
@@ -1190,7 +1196,7 @@
           "kind": "drift_risk",
           "level": "note",
           "test_file": "solution/solve.sh",
-          "text": "Pins exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419); the step fails once the mirror moves on."
+          "text": "Pins 5 exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419, dpkg-dev=1.22.21, devscripts=2.25.15+deb13u1); the step fails once the mirror moves on."
         }
       ],
       "sample": {},
@@ -1507,7 +1513,7 @@
           "kind": "drift_risk",
           "level": "note",
           "test_file": "solution/solve.sh",
-          "text": "Pins exact package versions against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
+          "text": "Pins 1 exact package version against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
         }
       ],
       "sample": {
