@@ -1,0 +1,56 @@
+{
+  "drift-apt-pinned": {
+    "caught": true,
+    "detail": [
+      "Pins exact package versions against a live apt mirror (jq=1.7.1-3); the step fails once the mirror moves on."
+    ]
+  },
+  "drift-clone-default-branch": {
+    "caught": true,
+    "detail": [
+      "Clones a repository at whatever its default branch holds today."
+    ]
+  },
+  "drift-grader-download": {
+    "caught": true,
+    "detail": [
+      "The grader downloads code during grading, so the score can change when that code changes."
+    ]
+  },
+  "drift-local-package": {
+    "caught": true,
+    "detail": [
+      "Installs a local package, which pulls its dependencies at whatever versions are current that day."
+    ]
+  },
+  "drift-pip-unpinned": {
+    "caught": true,
+    "detail": [
+      "Installs requests without a pinned version."
+    ]
+  },
+  "resubmit-cobol-modernization": {
+    "caught": true,
+    "detail": [
+      "cobol-modernization ~ resubmit-cobol-modernization 0.769"
+    ]
+  },
+  "resubmit-fix-git": {
+    "caught": true,
+    "detail": [
+      "fix-git ~ resubmit-fix-git 1.0"
+    ]
+  },
+  "resubmit-kv-store-grpc": {
+    "caught": true,
+    "detail": [
+      "kv-store-grpc ~ resubmit-kv-store-grpc 0.789"
+    ]
+  },
+  "resubmit-regex-log": {
+    "caught": true,
+    "detail": [
+      "regex-log ~ resubmit-regex-log 0.853"
+    ]
+  }
+}
