@@ -1,0 +1,960 @@
+{
+  "duplicates": {
+    "pairs": [
+      {
+        "a": "polyglot-c-py",
+        "b": "polyglot-rust-c",
+        "same_category": true,
+        "similarity": 0.91
+      },
+      {
+        "a": "dna-assembly",
+        "b": "dna-insert",
+        "same_category": true,
+        "similarity": 0.65
+      },
+      {
+        "a": "feal-differential-cryptanalysis",
+        "b": "feal-linear-cryptanalysis",
+        "same_category": true,
+        "similarity": 0.624
+      },
+      {
+        "a": "mcmc-sampling-stan",
+        "b": "rstan-to-pystan",
+        "same_category": true,
+        "similarity": 0.501
+      },
+      {
+        "a": "break-filter-js-from-html",
+        "b": "filter-js-from-html",
+        "same_category": true,
+        "similarity": 0.431
+      }
+    ],
+    "tasks_compared": 89,
+    "thresholds": {
+      "any_category": 0.6,
+      "same_category": 0.4
+    }
+  },
+  "generated": "2026-12-28",
+  "sample": {},
+  "sample_config": {
+    "max_turns": 30,
+    "models": [
+      "claude-opus-5-6",
+      "claude-sonnet-5-6"
+    ],
+    "runs": 2,
+    "tasks": [
+      "fix-git",
+      "cobol-modernization",
+      "prove-plus-comm",
+      "log-summary-date-ranges",
+      "regex-log",
+      "extract-elf",
+      "sqlite-db-truncate",
+      "openssl-selfsigned-cert",
+      "multi-source-data-merger",
+      "cancel-async-tasks"
+    ],
+    "wall_clock_sec": 900
+  },
+  "source": {
+    "repo": "https://github.com/laude-institute/terminal-bench-2",
+    "sha": "2fd12b88aafdd04a52c298e3940bcb189f9766d6"
+  },
+  "summary": {
+    "fix_before_listing": 7,
+    "human_review": 1,
+    "ready": 20,
+    "review_cost_usd": 0.45,
+    "send_back": 2,
+    "tasks": 30,
+    "unstated_requirements": 22,
+    "unverified_findings_dropped": 0
+  },
+  "tasks": [
+    {
+      "band": "not_sampled",
+      "category": "scientific-computing",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 16.6,
+      "reasons": [
+        {
+          "instruction_says": "It says only that the user provides inputs including the number of points to sample and a density function. It gives no argument names, order, or domain format, so a signature such as ars(f, n, lower, upper) would satisfy the instruction but fail.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            50,
+            50
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The ars function must accept the density as its first positional argument, the domain as a single two-element vector c(lower, upper) as its second, and the sample count as an argument named exactly 'n'.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L50-L50"
+        },
+        {
+          "instruction_says": "It says only to generate a sample file at one of the two paths 'containing your test samples'. No file format is specified, so default write.table output with a header would fail.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            168,
+            168
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The sample file must be plain numeric text that numpy.loadtxt can parse with default settings, with no header, row names, quoted strings, or descriptive text.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L168-L168"
+        },
+        {
+          "instruction_says": "It says to save the 'main implementation' in /app/ars.R and to include a test function named 'test', but does not say that the test function must be in, or loaded by, ars.R.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            119,
+            125
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The 'test' function must be defined once ars.R is sourced, so placing it in a separate R file fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L119-L125"
+        },
+        {
+          "instruction_says": "It says the file should contain 'your test samples' and never states that the normal distribution must have mean 0 and standard deviation 1.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            172,
+            177
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The samples in normal_samples.txt must be approximately standard normal, with an absolute mean below 0.5 and a standard deviation between 0.5 and 1.5.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L172-L177"
+        },
+        {
+          "instruction_says": "It says to generate at least one sample file containing test samples, with no minimum count.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            169,
+            171
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "Each sample file that exists must contain at least 100 samples.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler/tests/test_outputs.py#L169-L171"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "adaptive-rejection-sampler",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/adaptive-rejection-sampler"
+    },
+    {
+      "band": "not_sampled",
+      "category": "security",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 9.6,
+      "reasons": [
+        {
+          "kind": "review_incomplete",
+          "level": "human_review",
+          "text": "The automated prompt-grader review did not complete for this task (model stop: refusal), so a person reviews it before listing."
+        },
+        {
+          "kind": "near_duplicate",
+          "level": "fix_before_listing",
+          "other": "filter-js-from-html",
+          "similarity": 0.431,
+          "text": "Instruction overlaps filter-js-from-html (0.43 similarity, same category)."
+        }
+      ],
+      "sample": {},
+      "status": "human_review",
+      "task": "break-filter-js-from-html",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/break-filter-js-from-html"
+    },
+    {
+      "band": "not_sampled",
+      "category": "debugging",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 0.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 6.2,
+      "reasons": [
+        {
+          "cause": "The verifier runs the library's own test suite, and one upstream test now fails with KeyError 'pos' inside an unpinned graph-layout dependency (planarity) whose newer release changed its output. 10 of 11 checks pass; the failure is not in the work being graded.",
+          "fix": "Pin the dependency version in the image, or drop the upstream test that exercises it, so the grader only measures the agent's build.",
+          "kind": "grader_rejects_reference",
+          "level": "send_back",
+          "text": "The grader fails the task's own reference solution, so correct work can be scored as a failure."
+        }
+      ],
+      "sample": {},
+      "status": "send_back",
+      "task": "build-cython-ext",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-cython-ext"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 0.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 8.2,
+      "reasons": [
+        {
+          "cause": "The reference solution pins a build-tool package version (dpkg-dev 1.22.21) that the Debian mirror no longer serves; the mirror now offers 1.22.22, so the install step exits with code 100 and nothing gets built.",
+          "fix": "Bake the build tools into the task image, or install from a dated snapshot mirror, so the solution does not depend on what the live mirror carries today.",
+          "kind": "grader_rejects_reference",
+          "level": "send_back",
+          "text": "The grader fails the task's own reference solution, so correct work can be scored as a failure."
+        },
+        {
+          "instruction_says": "Only \"Extract the source to `/app`\". It does not mention a pmars-* subdirectory, so unpacking the tree directly into /app (/app/src, /app/debian) or into /app/pmars follows the instruction but fails.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            62,
+            62
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The source must sit in a subdirectory of /app whose name matches pmars-* (e.g. /app/pmars-0.9.4), with debian/ and src/ directly inside it.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-pmars/tests/test_outputs.py#L62-L62"
+        },
+        {
+          "instruction_says": "Only that the build has no X11 support and \"that the debugger works properly\". It does not say the debugger is driven through a pipe with captured stdout, or that a curses build (a normal non-X11 option) may be unsuitable.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            27,
+            37
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The debugger must accept commands piped on stdin and print plain-text stepping output to stdout, with 5-digit addresses followed by instructions, without a terminal; a curses-display build is likely to fail this.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-pmars/tests/test_outputs.py#L27-L37"
+        }
+      ],
+      "sample": {},
+      "status": "send_back",
+      "task": "build-pmars",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-pmars"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "hard",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 22.8,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "cancel-async-tasks",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/cancel-async-tasks"
+    },
+    {
+      "band": "not_sampled",
+      "category": "games",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 16.2,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "chess-best-move",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/chess-best-move"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "easy",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 9.3,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "cobol-modernization",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/cobol-modernization"
+    },
+    {
+      "band": "not_sampled",
+      "category": "personal-assistant",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 20.2,
+      "reasons": [
+        {
+          "instruction_says": "Only that the output is valid ICS, the meeting is 1 hour long, and all times are in UTC format; it never says DTEND is required or DURATION is disallowed.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            126,
+            126
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The meeting VEVENT must give its end time as an explicit DTEND property in UTC; an event using the equally valid DURATION:PT1H form fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/constraints-scheduling/tests/test_outputs.py#L126-L126"
+        },
+        {
+          "instruction_says": "Only that the meeting must include all three attendees by email and be in valid ICS format; nothing about line folding or the email ending the line.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            121,
+            123
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "Each ATTENDEE property must sit on a single unfolded line that ends with the email address, so a line folded at 75 octets as standard ICS allows, or one with anything after the email, fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/constraints-scheduling/tests/test_outputs.py#L121-L123"
+        }
+      ],
+      "sample": {},
+      "status": "ready",
+      "task": "constraints-scheduling",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/constraints-scheduling"
+    },
+    {
+      "band": "not_sampled",
+      "category": "file-operations",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 17.3,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "db-wal-recovery",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/db-wal-recovery"
+    },
+    {
+      "band": "not_sampled",
+      "category": "file-operations",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 17.0,
+      "reasons": [
+        {
+          "instruction_says": "Only that values should be integers, not strings. Both example values are below 2^31, so they do not show whether words are signed or unsigned.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            85,
+            86
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "Each 4-byte word must be output as an unsigned 32-bit integer, so a word with the high bit set must be a large positive number and not a negative one.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf/tests/test_outputs.py#L85-L86"
+        },
+        {
+          "instruction_says": "It asks for 'memory values' and 75% of those in the reference solution, but never says which sections or segments the reference includes.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            73,
+            74
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The output must cover at least 75% of the words in the .text, .data and .rodata sections combined, so machine code counts as memory values and a data-only extraction fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf/tests/test_outputs.py#L73-L74"
+        },
+        {
+          "instruction_says": "It mentions only the provided file and the command `node extract.js /app/a.out > out.json`. It does not say other binaries will be used.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            339,
+            344
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The script must work on a different binary that the test compiles with the local gcc, not on the provided a.out.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf/tests/test_outputs.py#L339-L344"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "extract-elf",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf"
+    },
+    {
+      "band": "not_sampled",
+      "category": "data-processing",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 17.9,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "financial-document-processor",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/financial-document-processor"
+    },
+    {
+      "band": "not_sampled",
+      "category": "security",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "hard",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 4.3,
+      "reasons": [
+        {
+          "instruction_says": "It only says to ensure \"the function raises the correct type of error when encountering invalid inputs\"; it never names `_hkey`, header names, or ValueError.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            92,
+            99
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The private helper `_hkey` itself must reject invalid header names by raising ValueError when called directly; validating elsewhere (e.g. in the header-setting methods) or raising another exception type fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-code-vulnerability/tests/test_outputs.py#L92-L99"
+        },
+        {
+          "instruction_says": "Nothing about null bytes; the matching CWE-93 entry describes only \"Injection of carriage return/line feed into HTTP headers\", so a fix that blocks only CR and LF matches the text but fails.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            90,
+            90
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "Header names containing a null byte must be rejected with ValueError, in addition to those containing carriage returns or newlines.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-code-vulnerability/tests/test_outputs.py#L90-L90"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "fix-code-vulnerability",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-code-vulnerability"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "easy",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 8.0,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "fix-git",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-git"
+    },
+    {
+      "band": "not_sampled",
+      "category": "file-operations",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 8.9,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "gcode-to-text",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/gcode-to-text"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 15.8,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "git-leak-recovery",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/git-leak-recovery"
+    },
+    {
+      "band": "not_sampled",
+      "category": "system-administration",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 29.2,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "git-multibranch",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/git-multibranch"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 27.0,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "headless-terminal",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/headless-terminal"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 5.5,
+      "reasons": [
+        {
+          "instruction_says": "Only that SetVal \"returns a SetValResponse with a val (int) field\"; it never says what val should contain (the new value, the previous value, or a status code).",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            156,
+            157
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The SetVal RPC must return the value that was just stored in the response's val field.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/kv-store-grpc/tests/test_outputs.py#L156-L157"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "kv-store-grpc",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/kv-store-grpc"
+    },
+    {
+      "band": "not_sampled",
+      "category": "file-operations",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 119.6,
+      "reasons": [
+        {
+          "instruction_says": "It requires three macros to be created, but lists the :%normal! @a/@b/@c lines only as allowed commands and never says each one must be executed.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            158,
+            158
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The script must execute all three macros, with a separate :%normal! line for each of @a, @b and @c; defining all three but running only one or two fails.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/large-scale-text-editing/tests/test_outputs.py#L158-L158"
+        },
+        {
+          "instruction_says": "It only warns that using too many keystrokes may 'risk timing out on the test suite'; it gives no time limit.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            171,
+            171
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The Vim run over the 1-million-row file must finish within 600 seconds.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/large-scale-text-editing/tests/test_outputs.py#L171-L171"
+        }
+      ],
+      "sample": {},
+      "status": "ready",
+      "task": "large-scale-text-editing",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/large-scale-text-editing"
+    },
+    {
+      "band": "not_sampled",
+      "category": "mathematics",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 5.2,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "largest-eigenval",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/largest-eigenval"
+    },
+    {
+      "band": "not_sampled",
+      "category": "data-processing",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 7.2,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "log-summary-date-ranges",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/log-summary-date-ranges"
+    },
+    {
+      "band": "not_sampled",
+      "category": "data-processing",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 15.1,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "multi-source-data-merger",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/multi-source-data-merger"
+    },
+    {
+      "band": "not_sampled",
+      "category": "system-administration",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 14.0,
+      "reasons": [
+        {
+          "instruction_says": "It says to log timestamps, request methods, status codes and user agents, with the user agent double-quoted. It lists the user agent last but never says that field order matters or that the line must end with it.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            177,
+            178
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The double-quoted user agent (or some other double-quoted string) must be the very last thing on the access log line, with no unquoted field after it.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/nginx-request-logging/tests/test_outputs.py#L177-L178"
+        },
+        {
+          "instruction_says": "It says only to log response status codes ($status), and specifies no delimiter or surrounding format.",
+          "kind": "unstated_requirement",
+          "level": "note",
+          "lines": [
+            173,
+            174
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The status code must appear in the log as a bare three-digit number with whitespace on both sides, so formats such as status=$status, [$status] or \"$status\" fail.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/nginx-request-logging/tests/test_outputs.py#L173-L174"
+        }
+      ],
+      "sample": {},
+      "status": "ready",
+      "task": "nginx-request-logging",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/nginx-request-logging"
+    },
+    {
+      "band": "not_sampled",
+      "category": "security",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 8.9,
+      "reasons": [
+        {
+          "instruction_says": "It asks only for \"a simple Python script\" that verifies the certificate can be loaded and prints its details; it does not say which interpreter will run it or that third-party packages will be unavailable.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            144,
+            148
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "check_cert.py must run using only the standard library (plus external commands such as openssl), because the test calls bare `python`, which under `uvx -p 3.13` with only pytest packages should resolve to uv's isolated Python 3.13 environment, where packages the agent installed (e.g. cryptography, pyOpenSSL) are missing.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/openssl-selfsigned-cert/tests/test_outputs.py#L144-L148"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "openssl-selfsigned-cert",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/openssl-selfsigned-cert"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 21.0,
+      "reasons": [
+        {
+          "instruction_says": "It asks for \"a single file in /app/polyglot/main.py.c\" but never says the directory must be otherwise empty or that build output must be removed; its own gcc command writes /app/polyglot/cmain into that directory.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            17,
+            20
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The /app/polyglot directory must contain nothing except main.py.c when grading starts, so a compiled cmain binary left over from running the given gcc command causes failure.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/polyglot-c-py/tests/test_outputs.py#L17-L20"
+        },
+        {
+          "kind": "near_duplicate",
+          "level": "fix_before_listing",
+          "other": "polyglot-rust-c",
+          "similarity": 0.91,
+          "text": "Instruction overlaps polyglot-rust-c (0.91 similarity, same category)."
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "polyglot-c-py",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/polyglot-c-py"
+    },
+    {
+      "band": "not_sampled",
+      "category": "software-engineering",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "easy",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 17.6,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "prove-plus-comm",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/prove-plus-comm"
+    },
+    {
+      "band": "not_sampled",
+      "category": "data-processing",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 21.6,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "regex-log",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/regex-log"
+    },
+    {
+      "band": "not_sampled",
+      "category": "security",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 9.1,
+      "reasons": [
+        {
+          "instruction_says": "It says to ensure the sensitive values are not present in the repository after sanitization. It does not say to leave git history intact or limit the cleanup to the working tree, so an agent that purges secrets from history (e.g. with git filter-repo) would remove this commit and fail.",
+          "kind": "unstated_requirement",
+          "level": "fix_before_listing",
+          "lines": [
+            65,
+            66
+          ],
+          "test_file": "tests/test_outputs.py",
+          "text": "The original pre-sanitization commit d6987af002b122fef54bc0be402062c76488a4d9 must still exist in the repo's git object store, so git history must not be rewritten and purged.",
+          "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sanitize-git-repo/tests/test_outputs.py#L65-L66"
+        }
+      ],
+      "sample": {},
+      "status": "fix_before_listing",
+      "task": "sanitize-git-repo",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sanitize-git-repo"
+    },
+    {
+      "band": "not_sampled",
+      "category": "debugging",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 10.5,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "sqlite-db-truncate",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sqlite-db-truncate"
+    },
+    {
+      "band": "not_sampled",
+      "category": "security",
+      "checked": {
+        "align": true,
+        "probe": true
+      },
+      "difficulty": "medium",
+      "probe": {
+        "reference": 1.0,
+        "untouched": 0.0
+      },
+      "probe_seconds": 7.9,
+      "reasons": [],
+      "sample": {},
+      "status": "ready",
+      "task": "vulnerable-secret",
+      "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/vulnerable-secret"
+    }
+  ]
+}
