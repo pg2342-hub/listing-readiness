@@ -39,7 +39,324 @@
     }
   },
   "generated": "2026-12-28",
-  "sample": {},
+  "sample": {
+    "claude-opus-5-6": {
+      "agent_seconds": 626,
+      "cost_usd": 1.61,
+      "episodes": 20,
+      "passed": 20,
+      "tasks": {
+        "cancel-async-tasks": {
+          "cost_usd": 0.1315,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "cobol-modernization": {
+          "cost_usd": 0.6954,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            8,
+            7
+          ]
+        },
+        "extract-elf": {
+          "cost_usd": 0.1792,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "fix-git": {
+          "cost_usd": 0.0992,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            4,
+            4
+          ]
+        },
+        "log-summary-date-ranges": {
+          "cost_usd": 0.0936,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "multi-source-data-merger": {
+          "cost_usd": 0.1025,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "openssl-selfsigned-cert": {
+          "cost_usd": 0.1007,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "prove-plus-comm": {
+          "cost_usd": 0.0399,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "regex-log": {
+          "cost_usd": 0.092,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "sqlite-db-truncate": {
+          "cost_usd": 0.0761,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "claude-sonnet-5-6": {
+      "agent_seconds": 1615,
+      "cost_usd": 1.14,
+      "episodes": 20,
+      "passed": 20,
+      "tasks": {
+        "cancel-async-tasks": {
+          "cost_usd": 0.0783,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "cobol-modernization": {
+          "cost_usd": 0.581,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            16,
+            12
+          ]
+        },
+        "extract-elf": {
+          "cost_usd": 0.104,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            5,
+            3
+          ]
+        },
+        "fix-git": {
+          "cost_usd": 0.0629,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            5,
+            5
+          ]
+        },
+        "log-summary-date-ranges": {
+          "cost_usd": 0.0644,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            4,
+            4
+          ]
+        },
+        "multi-source-data-merger": {
+          "cost_usd": 0.0528,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "openssl-selfsigned-cert": {
+          "cost_usd": 0.0482,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "prove-plus-comm": {
+          "cost_usd": 0.0206,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            3,
+            3
+          ]
+        },
+        "regex-log": {
+          "cost_usd": 0.0576,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            4,
+            3
+          ]
+        },
+        "sqlite-db-truncate": {
+          "cost_usd": 0.07,
+          "ended": [
+            "agent_finished",
+            "agent_finished"
+          ],
+          "rewards": [
+            1.0,
+            1.0
+          ],
+          "turns": [
+            5,
+            5
+          ]
+        }
+      }
+    }
+  },
   "sample_config": {
     "max_turns": 30,
     "models": [
@@ -57,7 +374,25 @@
       "sqlite-db-truncate",
       "openssl-selfsigned-cert",
       "multi-source-data-merger",
-      "cancel-async-tasks"
+      "cancel-async-tasks",
+      "adaptive-rejection-sampler",
+      "break-filter-js-from-html",
+      "chess-best-move",
+      "constraints-scheduling",
+      "db-wal-recovery",
+      "financial-document-processor",
+      "fix-code-vulnerability",
+      "gcode-to-text",
+      "git-leak-recovery",
+      "git-multibranch",
+      "headless-terminal",
+      "kv-store-grpc",
+      "large-scale-text-editing",
+      "largest-eigenval",
+      "nginx-request-logging",
+      "polyglot-c-py",
+      "sanitize-git-repo",
+      "vulnerable-secret"
     ],
     "wall_clock_sec": 900
   },
@@ -285,7 +620,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/build-pmars"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "software-engineering",
       "checked": {
         "align": true,
@@ -298,7 +633,16 @@
       },
       "probe_seconds": 22.8,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "cancel-async-tasks",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/cancel-async-tasks"
@@ -323,7 +667,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/chess-best-move"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "software-engineering",
       "checked": {
         "align": true,
@@ -336,7 +680,16 @@
       },
       "probe_seconds": 9.3,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "cobol-modernization",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/cobol-modernization"
@@ -405,7 +758,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/db-wal-recovery"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "file-operations",
       "checked": {
         "align": true,
@@ -455,7 +808,16 @@
           "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf/tests/test_outputs.py#L339-L344"
         }
       ],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "fix_before_listing",
       "task": "extract-elf",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf"
@@ -531,7 +893,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-code-vulnerability"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "software-engineering",
       "checked": {
         "align": true,
@@ -544,7 +906,16 @@
       },
       "probe_seconds": 8.0,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "fix-git",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/fix-git"
@@ -721,7 +1092,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/largest-eigenval"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "data-processing",
       "checked": {
         "align": true,
@@ -734,13 +1105,22 @@
       },
       "probe_seconds": 7.2,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "log-summary-date-ranges",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/log-summary-date-ranges"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "data-processing",
       "checked": {
         "align": true,
@@ -753,7 +1133,16 @@
       },
       "probe_seconds": 15.1,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "multi-source-data-merger",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/multi-source-data-merger"
@@ -803,7 +1192,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/nginx-request-logging"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "security",
       "checked": {
         "align": true,
@@ -829,7 +1218,16 @@
           "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/openssl-selfsigned-cert/tests/test_outputs.py#L144-L148"
         }
       ],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "fix_before_listing",
       "task": "openssl-selfsigned-cert",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/openssl-selfsigned-cert"
@@ -874,7 +1272,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/polyglot-c-py"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "software-engineering",
       "checked": {
         "align": true,
@@ -887,13 +1285,22 @@
       },
       "probe_seconds": 17.6,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "prove-plus-comm",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/prove-plus-comm"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "data-processing",
       "checked": {
         "align": true,
@@ -906,7 +1313,16 @@
       },
       "probe_seconds": 21.6,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "regex-log",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/regex-log"
@@ -944,7 +1360,7 @@
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sanitize-git-repo"
     },
     {
-      "band": "not_sampled",
+      "band": "always_solved",
       "category": "debugging",
       "checked": {
         "align": true,
@@ -957,7 +1373,16 @@
       },
       "probe_seconds": 10.5,
       "reasons": [],
-      "sample": {},
+      "sample": {
+        "claude-opus-5-6": [
+          1.0,
+          1.0
+        ],
+        "claude-sonnet-5-6": [
+          1.0,
+          1.0
+        ]
+      },
       "status": "ready",
       "task": "sqlite-db-truncate",
       "url": "https://github.com/laude-institute/terminal-bench-2/blob/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sqlite-db-truncate"
