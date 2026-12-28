@@ -32,11 +32,18 @@ jobs:
           name: probe-${{ matrix.task }}
           path: results/probe/
   collect:
+    permissions:
+      contents: write
     needs: probe
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with: { pattern: "probe-*", path: probe, merge-multiple: true }
-      - uses: actions/upload-artifact@v4
-        with: { name: results-probe, path: probe/ }
+      - name: Publish results to branch results-probe
+        run: |
+          cd probe
+          git init -q && git checkout -q -b results-probe
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com add -A
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com commit -qm "Results from run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" results-probe

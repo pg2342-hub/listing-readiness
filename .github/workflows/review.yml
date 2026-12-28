@@ -9,6 +9,8 @@ on:
         default: ""
 jobs:
   review:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -19,6 +21,11 @@ jobs:
       - run: python -m lr.align ${{ inputs.tasks }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: results-align, path: results/align/ }
+      - if: always()
+        name: Publish results to branch results-align
+        run: |
+          cd results/align
+          git init -q && git checkout -q -b results-align
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com add -A
+          git -c user.name=results-bot -c user.email=results-bot@users.noreply.github.com commit -qm "Results from run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" results-align
