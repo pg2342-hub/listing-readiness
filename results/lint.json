@@ -1,0 +1,59 @@
+{
+  "adaptive-rejection-sampler": [],
+  "break-filter-js-from-html": [],
+  "build-cython-ext": [
+    {
+      "file": "solution/solve.sh",
+      "kind": "drift",
+      "level": "warn",
+      "text": "Installs a local package, which pulls its dependencies at whatever versions are current that day."
+    },
+    {
+      "file": "tests/test_outputs.py",
+      "kind": "drift",
+      "level": "warn",
+      "text": "The grader downloads code during grading, so the score can change when that code changes."
+    }
+  ],
+  "build-pmars": [
+    {
+      "file": "solution/solve.sh",
+      "kind": "drift",
+      "level": "warn",
+      "text": "Pins exact package versions against a live apt mirror (build-essential=12.12, libncurses-dev=6.5+20250216-2, ca-certificates=20250419); the step fails once the mirror moves on."
+    }
+  ],
+  "cancel-async-tasks": [],
+  "chess-best-move": [],
+  "cobol-modernization": [],
+  "constraints-scheduling": [],
+  "db-wal-recovery": [],
+  "extract-elf": [],
+  "financial-document-processor": [
+    {
+      "file": "solution/solve.sh",
+      "kind": "drift",
+      "level": "warn",
+      "text": "Pins exact package versions against a live apt mirror (tesseract-ocr=5.3.4-1build5); the step fails once the mirror moves on."
+    }
+  ],
+  "fix-code-vulnerability": [],
+  "fix-git": [],
+  "gcode-to-text": [],
+  "git-leak-recovery": [],
+  "git-multibranch": [],
+  "headless-terminal": [],
+  "kv-store-grpc": [],
+  "large-scale-text-editing": [],
+  "largest-eigenval": [],
+  "log-summary-date-ranges": [],
+  "multi-source-data-merger": [],
+  "nginx-request-logging": [],
+  "openssl-selfsigned-cert": [],
+  "polyglot-c-py": [],
+  "prove-plus-comm": [],
+  "regex-log": [],
+  "sanitize-git-repo": [],
+  "sqlite-db-truncate": [],
+  "vulnerable-secret": []
+}

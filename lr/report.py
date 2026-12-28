@@ -15,7 +15,8 @@ def _load_dir(sub: str) -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))} if d.exists() else {}
 
 
-def readiness(probe: dict | None, align: dict | None, dupes: list[dict], diag: dict | None = None) -> tuple[str, list[dict]]:
+def readiness(probe: dict | None, align: dict | None, dupes: list[dict], diag: dict | None = None,
+              lint: list[dict] | None = None) -> tuple[str, list[dict]]:
     """Status plus the reasons a vendor sees. Grader faults send a task back; prompt gaps and overlaps need fixes."""
     reasons = []
     if probe:
@@ -37,6 +38,9 @@ def readiness(probe: dict | None, align: dict | None, dupes: list[dict], diag: d
             reasons.append({"kind": "unstated_requirement", "level": level, "text": fnd["requirement"],
                             "instruction_says": fnd["instruction_says"], "test_file": fnd["test_file"],
                             "lines": [fnd["line_start"], fnd["line_end"]]})
+    for x in lint or []:
+        reasons.append({"kind": "structure" if x["level"] == "block" else "drift_risk",
+                        "level": FIX if x["level"] == "block" else "note", "text": x["text"], "test_file": x.get("file")})
     for d in dupes:
         reasons.append({"kind": "near_duplicate", "level": FIX, "other": d["other"], "similarity": d["similarity"],
                         "text": f"Instruction overlaps {d['other']} ({d['similarity']:.2f} similarity, same category)."})
@@ -82,6 +86,7 @@ def build() -> dict:
     probes, aligns = _load_dir("probe"), _load_dir("align")
     dupes_doc = json.loads((RESULTS / "dupes.json").read_text()) if (RESULTS / "dupes.json").exists() else {"pairs": []}
     diag = json.loads((RESULTS / "diagnosis.json").read_text())["tasks"] if (RESULTS / "diagnosis.json").exists() else {}
+    lint = json.loads((RESULTS / "lint.json").read_text()) if (RESULTS / "lint.json").exists() else {}
     runs = [json.loads(p.read_text()) for p in sorted((RESULTS / "runs").rglob("*.json"))] if (RESULTS / "runs").exists() else []
     sample = sample_summary(runs)
 
@@ -89,9 +94,9 @@ def build() -> dict:
     for name in cfg["submission"]:
         my_dupes = [{"other": p["b"] if p["a"] == name else p["a"], "similarity": p["similarity"]}
                     for p in dupes_doc["pairs"] if name in (p["a"], p["b"])]
-        status, reasons = readiness(probes.get(name), aligns.get(name), my_dupes, diag.get(name))
+        status, reasons = readiness(probes.get(name), aligns.get(name), my_dupes, diag.get(name), lint.get(name))
         for r in reasons:
-            if r.get("test_file"):
+            if r.get("test_file") and r.get("lines"):
                 r["url"] = f"{base}/{name}/{r['test_file']}#L{r['lines'][0]}-L{r['lines'][1]}"
         pr = probes.get(name, {})
         rewards = {m: s["tasks"][name]["rewards"] for m, s in sample.items() if name in s["tasks"]}

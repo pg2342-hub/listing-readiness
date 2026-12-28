@@ -69,3 +69,24 @@ def test_band():
     assert difficulty_band({"m": [1.0, 1.0]}) == "always_solved"
     assert difficulty_band({"m": [0.0, None]}) == "never_solved"
     assert difficulty_band({"m": [1.0, 0.0]}) == "sometimes_solved"
+
+
+from lr.lint import lint_files
+
+GOOD = {"instruction.md": "Do the thing.", "task.toml": "[metadata]\ndifficulty='easy'\ncategory='x'\n[verifier]\ntimeout_sec=1\n[agent]\ntimeout_sec=1\n[environment]\ndocker_image='a:b'\n",
+        "tests/test.sh": "pytest; echo 1 > /logs/verifier/reward.txt", "solution/solve.sh": "echo hi"}
+
+
+def test_lint_clean_task():
+    assert lint_files(GOOD) == []
+
+
+def test_lint_structure_and_drift():
+    bad = dict(GOOD); del bad["solution/solve.sh"]
+    assert [x["level"] for x in lint_files(bad)] == ["block"]
+    drift = dict(GOOD, **{"solution/solve.sh": "apt-get install -y dpkg-dev=1.22.21\npip install requests numpy==2.0\npip install -e .\ngit clone https://github.com/a/b.git"})
+    texts = " ".join(x["text"] for x in lint_files(drift))
+    assert "dpkg-dev=1.22.21" in texts and "requests" in texts and "numpy" not in texts
+    assert "local package" in texts and "default branch" in texts
+    local = dict(GOOD, **{"tests/test_outputs.py": "requests.get('http://localhost:8080')\nclone git@localhost:/git/p"})
+    assert lint_files(local) == []
