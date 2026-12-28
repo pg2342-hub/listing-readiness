@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 19.9,
+  "commands": 4,
+  "cost_usd": 0.030613,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 1.0,
+  "run": 1,
+  "task": "fix-git",
+  "turns": 5,
+  "usage": {
+    "cache_creation_input_tokens": 6168,
+    "cache_read_input_tokens": 14385,
+    "input_tokens": 12,
+    "output_tokens": 1373
+  },
+  "verifier_seconds": 3.5
+}

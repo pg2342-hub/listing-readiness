@@ -39,6 +39,8 @@ submission:
 
 # The buyer's "try a few tasks before you buy" sample: 10 tasks, 2 models, 2 runs each.
 sample:
+  # Every task except the two whose reference solution fails today (their grader cannot score a correct run).
+  # Run in two batches: the first ten, then the rest.
   tasks:
     - fix-git
     - cobol-modernization
@@ -50,6 +52,24 @@ sample:
     - openssl-selfsigned-cert
     - multi-source-data-merger
     - cancel-async-tasks
+    - adaptive-rejection-sampler
+    - break-filter-js-from-html
+    - chess-best-move
+    - constraints-scheduling
+    - db-wal-recovery
+    - financial-document-processor
+    - fix-code-vulnerability
+    - gcode-to-text
+    - git-leak-recovery
+    - git-multibranch
+    - headless-terminal
+    - kv-store-grpc
+    - large-scale-text-editing
+    - largest-eigenval
+    - nginx-request-logging
+    - polyglot-c-py
+    - sanitize-git-repo
+    - vulnerable-secret
   models:
     - claude-opus-5-6
     - claude-sonnet-5-6

@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 19.3,
+  "commands": 2,
+  "cost_usd": 0.048665,
+  "ended": "agent_finished",
+  "model": "claude-opus-5-6",
+  "reward": 1.0,
+  "run": 1,
+  "task": "multi-source-data-merger",
+  "turns": 3,
+  "usage": {
+    "cache_creation_input_tokens": 3862,
+    "cache_read_input_tokens": 3817,
+    "input_tokens": 8,
+    "output_tokens": 1428
+  },
+  "verifier_seconds": 7.9
+}

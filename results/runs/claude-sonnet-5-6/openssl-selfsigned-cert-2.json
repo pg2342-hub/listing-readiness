@@ -1,0 +1,18 @@
+{
+  "agent_seconds": 12.1,
+  "commands": 2,
+  "cost_usd": 0.023453,
+  "ended": "agent_finished",
+  "model": "claude-sonnet-5-6",
+  "reward": 1.0,
+  "run": 2,
+  "task": "openssl-selfsigned-cert",
+  "turns": 3,
+  "usage": {
+    "cache_creation_input_tokens": 2130,
+    "cache_read_input_tokens": 4016,
+    "input_tokens": 8,
+    "output_tokens": 1771
+  },
+  "verifier_seconds": 5.1
+}
